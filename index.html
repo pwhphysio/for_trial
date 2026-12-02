@@ -4422,4 +4422,763 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
                 tf14: { name: "Wall Push Up" },
                 tf15: { name: "Bouncing Weightball on Powerweb" },
                 tf16: { name: "PNF Patterns with Theraband" }
-    ...
+            }
+        }
+    };
+
+    /* =================================================================
+       PROTOCOL DATA – SCAPHOLUNATE (SL) LIGAMENT
+       (from PWH-PT-PC-PT-030-v01 Appendix summary)
+       ================================================================= */
+    var SL_PHASES = {
+        1: {
+            title: "Acute / Immobilization Phase", weeks: "Week 0\u20133",
+            goals: ["SL ligament protection", "Pain relief, swelling control", "Unaffected joints maintenance"],
+            splint: ["Short arm brace in neutral position for full time use for total 6/52"],
+            modalities: [
+                { h: "Modalities", note: "if not contraindicated", items: [
+                    "Pulsed electromagnetic field (PEMF)",
+                    "Therapeutic ultrasound (US)"
+                ]},
+                { h: "Exercise", items: [
+                    "Isometric contraction of SL-friendly muscles within splint",
+                    "Proximal muscle maintenance"
+                ]}
+            ],
+            therapeutic: ["Edema control", "Uninvolved joints mobilization"],
+            progTitle: "Progression Criteria",
+            progression: [{ items: ["Acute inflammation signs subside"] }],
+            exercises: {
+                sl01: { name: "Tendon Gliding Exercise" },
+                sl02: { name: "Isometric Contraction of SL-Friendly Muscles within Brace", unit: "seconds-sets" },
+                sl03: { name: "Finger and Elbow Mobilization" },
+                sl04: { name: "Proximal Muscle Maintenance" }
+            }
+        },
+        2: {
+            title: "Protected Mobilization Phase", weeks: "Week 4\u20136",
+            goals: ["Increase range of motion", "Activation of the SL-friendly muscles", "Basic proprioception training"],
+            splint: ["Continue short arm brace for full time use for 3/52 more"],
+            modalities: [
+                { h: "Mobilization & Exercise", note: "allow out of splint ROM exercise", items: [
+                    "Isometric contraction of SL-friendly muscles within short arc Dart Thrower\u2019s Motion (DTM) range"
+                ]},
+                { h: "Neuromotor training", note: "within short arc DTM ROM", items: [
+                    "Joint position sense (JPS) training"
+                ]}
+            ],
+            therapeutic: [
+                "Out of splint gentle short arc DTM exercise as pain tolerated (short arc DTM: 30\u00B0 E/10\u00B0 RD to 30\u00B0 F/10\u00B0 UD)"
+            ],
+            progTitle: "Progression Criteria",
+            progression: [
+                { items: ["Able to perform wrist AROM with minimal pain"] },
+                { h: "Note", items: ["If pain persists, remain in Phase 2 for maximum 3 more weeks"] }
+            ],
+            exercises: {
+                sl05: { name: "Short Arc Dart-Throwing Motion (DTM)" },
+                sl06: { name: "Joint Position Sense (JPS) Training" }
+            }
+        },
+        3: {
+            title: "Controlled Mobilization Phase", weeks: "Week 7\u20139",
+            goals: ["Achieve pain-free ROM", "Initiate wrist strengthening"],
+            splint: ["Off daytime short arm brace", "Nocturnal short arm brace for 6/52 more"],
+            modalities: [
+                { h: "Mobilization & Exercise", items: [
+                    "Concentric progressing to eccentric exercise of SL-friendly muscles",
+                    "Proprioceptive Neuromuscular Facilitation (PNF) for proximal muscle strengthening"
+                ]},
+                { h: "Proprioception training", items: ["Wrist maze / True balance"] }
+            ],
+            therapeutic: [
+                "Start full AROM",
+                "Gentle PROM exercise",
+                "Full arc DTM",
+                "SL friendly muscles strengthening exercise",
+                "Proprioception training"
+            ],
+            progTitle: "Progression Criteria",
+            progression: [{ items: ["Achieve nearly full wrist AROM with minimal pain"] }],
+            exercises: {
+                sl07: { name: "Dart-Throwing Motion (DTM)" },
+                sl08: { name: "Full Range Mobilisation Exercise" },
+                sl09: { name: "SL-Friendly Muscle Isotonic Exercise" },
+                sl10: { name: "PNF D2 Pattern with Theraband" },
+                sl11: { name: "Wrist Maze", unit: "minutes" },
+                sl12: { name: "TrueBalance", unit: "minutes" }
+            }
+        },
+        4: {
+            title: "Strengthening Phase", weeks: "Week 10\u201312",
+            goals: ["Progression of strengthening"],
+            splint: ["Continue nocturnal short arm brace for 3/52 more"],
+            modalities: [
+                { h: "Mobilization & Strengthening", items: [
+                    "Continue strengthening exercises of SL-friendly muscles with progression"
+                ]},
+                { h: "Advanced proprioception training", items: ["Gyroscope / Object-balancing exercises"] }
+            ],
+            therapeutic: [
+                "DTM with weight / resistance",
+                "Grip strengthening",
+                "Resisted S/P exercise",
+                "SL friendly muscles strengthening exercise with resistance",
+                "Advanced proprioception training"
+            ],
+            progTitle: "Progression Criteria",
+            progression: [{ items: [
+                "Exercise with minimal pain",
+                "Grip strength \u226560% of contralateral side",
+                "Isometric S/P strength in neutral forearm \u226550% of contralateral side"
+            ]}],
+            exercises: {
+                sl13: { name: "DTM with Weight/Resistance" },
+                sl14: { name: "Resisted Supination-Pronation" },
+                sl15: { name: "Grip Strengthening (Putty, Digi-Flex, Powerweb)" },
+                sl16: { name: "Gyroscope", unit: "minutes" }
+            }
+        },
+        5: {
+            title: "Progressive Strengthening and Return to Function", weeks: "Week 13\u201316",
+            goals: ["Restore full function and prepare for return to work / sports"],
+            splint: ["Off all splints"],
+            modalities: [
+                { h: "Dynamic stability", items: ["Weight ball catching exercise / Bodyblade"] },
+                { h: "Progressive weight bearing exercise", items: ["Pressing soft ball against the wall"] },
+                { h: "Functional and work training", items: ["Lifting simulation / BTE PrimusRS"] }
+            ],
+            therapeutic: ["Full strengthening exercise", "Functional training and work rehabilitation"],
+            progTitle: "Discharge with Outcome Measures",
+            progression: [
+                { h: "[Occu] Wrist assessment", items: ["DASH score", "PRWE score", "Performance / pain score"] },
+                { h: "[Physio]", items: ["Pain score (NGRCS, NPRS)", "Grip strength", "Isometric strength (S/P) in neutral forearm", "QuickDASH score"] }
+            ],
+            exercises: {
+                sl17: { name: "Weight Ball Catching Exercise" },
+                sl18: { name: "Ball Against the Wall" },
+                sl19: { name: "Bouncing Powerball on Powerweb" },
+                sl20: { name: "Proprioception with Perturbation" }
+            }
+        }
+    };
+
+    /* =================================================================
+       TOOL CONFIGURATIONS
+       ================================================================= */
+    var TOOLS = [
+        {
+            prefix: 'tfcc', rootId: 'tfccTool', phases: TFCC_PHASES, totalWeeks: 16,
+            phaseStartWeeks: STANDARD_PHASE_START_WEEK,
+            enName: 'TFCC Rehab',
+            zhName: 'TFCC'
+        },
+        {
+            prefix: 'sl', rootId: 'slTool', phases: SL_PHASES, totalWeeks: 16,
+            phaseStartWeeks: STANDARD_PHASE_START_WEEK,
+            enName: 'SL Ligament Rehab',
+            zhName: '\u821F\u6708\u97CC\u5E36 (SL)',   // 舟月韌帶 (SL)
+            extraNotes: function (st) {
+                var n = [];
+                if (st.phase === 2 && st.weekNum !== null && st.weekNum >= 7) {
+                    if (st.weekNum <= 9) {
+                        n.push('Remaining in Phase 2 as pain persists \u2013 allowed for a maximum of 3 more weeks (i.e. up to Week 9 post-injury).');
+                    } else {
+                        n.push('Beyond the maximum 3-week extension of Phase 2 (Week 9 post-injury) \u2013 please review the patient\u2019s progress.');
+                    }
+                }
+                return n;
+            }
+        }
+    ];
+
+    /* =================================================================
+       SHARED HELPERS
+       ================================================================= */
+    function esc(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function pad2(n) { n = String(n); return n.length < 2 ? '0' + n : n; }
+    function fmtDate(d) { return pad2(d.getDate()) + '/' + pad2(d.getMonth() + 1) + '/' + d.getFullYear(); }
+    function fmtDateZh(d) { return d.getFullYear() + '\u5E74' + (d.getMonth() + 1) + '\u6708' + d.getDate() + '\u65E5'; }
+
+    function parseDMY(str) {
+        str = (str || '').trim();
+        if (!str) return null;
+        var m = str.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+        if (!m) return false;
+        var d = parseInt(m[1], 10), mo = parseInt(m[2], 10) - 1, y = parseInt(m[3], 10);
+        var dt = new Date(y, mo, d);
+        if (dt.getFullYear() !== y || dt.getMonth() !== mo || dt.getDate() !== d) return false;
+        dt.setHours(0, 0, 0, 0);
+        return dt;
+    }
+    function todayMidnight() { var t = new Date(); t.setHours(0, 0, 0, 0); return t; }
+
+    function standardPhaseForWeek(w) {
+        if (w <= 3) return 1;
+        if (w <= 6) return 2;
+        if (w <= 9) return 3;
+        if (w <= 12) return 4;
+        return 5;
+    }
+
+    function defaultsFor(unit) {
+        switch (unit) {
+            case 'reps':         return { reps: 5 };
+            case 'breathing':    return { breathingCycles: 5 };
+            case 'minutes':      return { minutes: 10 };
+            case 'seconds-sets': return { sets: 3, seconds: 30 };
+            default:             return { sets: 3, reps: 10, hold: '' };
+        }
+    }
+
+    function encodeEx(code, s) {
+        var p = code + ':';
+        switch (s.unit) {
+            case 'breathing':    p += 'b' + (s.breathingCycles || 5); break;
+            case 'minutes':      p += 'm' + (s.minutes || 10); break;
+            case 'reps':         p += 'r' + (s.reps || 5); break;
+            case 'seconds-sets': p += (s.sets || 3) + 'x' + (s.seconds || 30); break;
+            default:
+                p += (s.sets || 3) + 'x' + (s.reps || 10);
+                if (s.hold && s.hold > 0) p += 'h' + s.hold;
+        }
+        if (s.freq && s.freq !== 'daily') p += '.' + s.freq;
+        return p;
+    }
+
+    function unitBadge(unit) {
+        if (unit === 'minutes') return '<span class="tfcc-unit-badge tfcc-unit-min">Minutes</span>';
+        if (unit === 'seconds-sets') return '<span class="tfcc-unit-badge tfcc-unit-secs">Sec\u00D7Sets</span>';
+        return '';
+    }
+
+    function groupsHTML(groups) {
+        var html = '';
+        groups.forEach(function (g) {
+            if (g.h) html += '<div class="tfcc-subhead">' + esc(g.h) + (g.note ? ' <em>(' + esc(g.note) + ')</em>' : '') + '</div>';
+            html += '<ul>' + g.items.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul>';
+        });
+        return html;
+    }
+
+    var toastTimer = null;
+    function showToast(msg) {
+        var t = document.getElementById('aclToast'); if (!t) return;
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2800);
+    }
+
+    function copyToClipboard(text, okMsg) {
+        function fallback() {
+            var ta = document.createElement('textarea');
+            ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, 999999);
+            try { document.execCommand('copy') ? showToast(okMsg) : showToast('Could not copy. Please copy manually.'); }
+            catch (e) { showToast('Could not copy. Please copy manually.'); }
+            document.body.removeChild(ta);
+        }
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(function () { showToast(okMsg); }).catch(fallback);
+        } else { fallback(); }
+    }
+
+    function cleanupPrint() {
+        document.body.classList.remove(PRINT_CLASS);
+        var old = document.getElementById(PRINT_ID);
+        if (old) old.parentNode.removeChild(old);
+    }
+    window.addEventListener('afterprint', cleanupPrint);
+
+    /* =================================================================
+       TOOL FACTORY (one instance per protocol)
+       ================================================================= */
+    function createWristTool(cfg) {
+        var root = document.getElementById(cfg.rootId);
+        if (!root) return false;
+        if (root.getAttribute('data-ul-init') === '1') return true;
+        root.setAttribute('data-ul-init', '1');
+
+        var P = cfg.prefix;
+        var PHASES = cfg.phases;
+        var NUM_PHASES = Object.keys(PHASES).length;
+        var phaseForWeek = cfg.phaseForWeek || standardPhaseForWeek;
+        var phaseStartWeeks = cfg.phaseStartWeeks || STANDARD_PHASE_START_WEEK;
+
+        var selected = {};
+        var st = { phase: null, suggested: null, weekNum: null, daysPast: null, injDate: null, manual: false };
+
+        function $(name) { return document.getElementById(P + name); }
+
+        function findEx(code) {
+            for (var p = 1; p <= NUM_PHASES; p++) {
+                if (PHASES[p].exercises[code]) return { ex: PHASES[p].exercises[code], phase: p };
+            }
+            return null;
+        }
+
+        function makeSel(code) {
+            var f = findEx(code);
+            var unit = f.ex.unit || 'sets-reps';
+            var d = defaultsFor(unit);
+            if (f.ex.def) { for (var k in f.ex.def) d[k] = f.ex.def[k]; }
+            d.name = f.ex.name; d.unit = unit; d.freq = 'daily'; d.phase = f.phase;
+            return d;
+        }
+
+        function renderList(name, items) {
+            var el = $(name); if (!el) return;
+            if (!items || !items.length) {
+                el.innerHTML = '<li style="color:#999;font-style:italic;">None specified in protocol</li>';
+                return;
+            }
+            el.innerHTML = items.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('');
+        }
+
+        function renderGroups(name, groups) {
+            var el = $(name); if (!el) return;
+            el.innerHTML = groupsHTML(groups || []);
+        }
+
+        function showError(msg) { var e = $('DateError'); e.textContent = msg; e.style.display = 'block'; }
+        function showUntilError(msg) { var e = $('UntilError'); e.textContent = msg; e.style.display = 'block'; }
+        function hideUntilError() { $('UntilError').style.display = 'none'; }
+
+        function getUntilDate() {
+            var d = parseDMY($('UntilDate').value);
+            return (d && d >= todayMidnight()) ? d : null;
+        }
+
+        function generateProtocol() {
+            var dateStr = $('InjuryDate').value.trim();
+            var override = $('PhaseOverride').value;
+            $('DateError').style.display = 'none';
+
+            var weekNum = null, daysPast = null, injDate = null;
+
+            if (dateStr) {
+                injDate = parseDMY(dateStr);
+                if (injDate === false) {
+                    showError(/^\d{2}\/\d{2}\/\d{4}$/.test(dateStr) ? 'Invalid calendar date.' : 'Please enter a valid date in dd/mm/yyyy format.');
+                    return;
+                }
+                daysPast = Math.round((todayMidnight() - injDate) / 86400000);
+                if (daysPast < 0) { showError('Date of injury cannot be in the future.'); return; }
+                weekNum = Math.floor(daysPast / 7);
+            } else if (override === 'auto') {
+                showError('Please enter the date of injury, or select a phase manually.');
+                return;
+            }
+
+            st.weekNum = weekNum;
+            st.daysPast = daysPast;
+            st.injDate = injDate;
+            st.suggested = (weekNum !== null) ? phaseForWeek(weekNum) : null;
+            st.manual = (override !== 'auto');
+            st.phase = st.manual ? parseInt(override, 10) : st.suggested;
+
+            $('EmptyState').style.display = 'none';
+            var out = $('Output');
+            out.classList.add('tfcc-visible');
+            out.style.animation = 'none'; out.offsetHeight; out.style.animation = '';
+            $('ExSection').style.display = 'block';
+
+            renderProtocol();
+            buildExercisePanel();
+            refreshSelected();
+        }
+
+        function getNotes() {
+            var notes = [];
+            if (st.manual && st.suggested !== null && st.suggested !== st.phase) {
+                notes.push('Phase ' + st.phase + ' manually selected \u2013 timeline suggests Phase ' + st.suggested + '. Ensure progression criteria are met.');
+            }
+            if (st.weekNum !== null && st.weekNum > (cfg.totalWeeks || 16)) {
+                notes.push('Beyond the ' + (cfg.totalWeeks || 16) + '-week protocol timeline \u2013 consider discharge with outcome measures.');
+            }
+            if (cfg.extraNotes) notes = notes.concat(cfg.extraNotes(st) || []);
+            return notes;
+        }
+
+        function renderPhaseStart() {
+            var wrap = $('PhaseStart');
+            var dateEl = $('PhaseStartDate');
+            if (!wrap || !dateEl) return;
+            var startWk = phaseStartWeeks[st.phase];
+            if (!st.injDate || startWk === undefined) {
+                wrap.style.display = 'none';
+                return;
+            }
+            var d = new Date(st.injDate);
+            d.setDate(d.getDate() + startWk * 7);
+            dateEl.textContent = fmtDate(d) + ' (Week ' + startWk + ')';
+            wrap.style.display = '';
+        }
+
+        function renderProtocol() {
+            var ph = PHASES[st.phase];
+
+            if (st.weekNum !== null) {
+                $('WeekHeader').textContent = 'Week ' + st.weekNum + ' Post-Injury';
+                $('DayRange').textContent = '(Day ' + (st.weekNum * 7) + '\u2013' + (st.weekNum * 7 + 6) + ')';
+                $('DaysBadge').textContent = st.daysPast + ' Days Post-Injury';
+                $('DaysBadge').parentNode.style.display = '';
+            } else {
+                $('WeekHeader').textContent = 'Phase Selected Manually';
+                $('DayRange').textContent = 'No date of injury entered';
+                $('DaysBadge').parentNode.style.display = 'none';
+            }
+            $('PhasePill').textContent = 'Phase ' + st.phase + ': ' + ph.title + ' (' + ph.weeks + ')';
+            renderPhaseStart();
+
+            var notes = getNotes();
+            $('NotesList').innerHTML = notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('');
+            $('Notes').style.display = notes.length ? 'block' : 'none';
+
+            renderList('GoalList', ph.goals);
+            renderList('SplintList', ph.splint);
+            renderList('AvoidList', ph.avoid);
+            renderList('TherList', ph.therapeutic);
+            renderGroups('ModList', ph.modalities);
+            renderGroups('ProgList', ph.progression);
+            $('ProgTitle').textContent = ph.progTitle;
+
+            updateRecordText();
+        }
+
+        function updateRecordText() {
+            if (!st.phase) return;
+            var ph = PHASES[st.phase];
+
+            var interventions = [];
+            (ph.modalities || []).forEach(function (g) {
+                g.items.forEach(function (i) { interventions.push(i); });
+            });
+            (ph.therapeutic || []).forEach(function (i) { interventions.push(i); });
+
+            var t = 'INTERVENTIONS:\n- ' + interventions.join('\n- ') + '\n\n';
+
+            var keys = Object.keys(selected);
+            var hepNames = [];
+            if (keys.length) {
+                hepNames = keys.map(function (k) { return selected[k].name; });
+            } else if (HEP_DEFAULT_TO_PHASE) {
+                hepNames = Object.keys(ph.exercises || {}).map(function (c) { return ph.exercises[c].name; });
+            }
+            if (hepNames.length) {
+                t += 'HOME EXERCISE PROGRAMME:\n- ' + hepNames.join('\n- ') + '\n';
+                var until = getUntilDate();
+                if (until) t += '- Continue HEP until: ' + fmtDate(until) + '\n';
+                t += '\n';
+            }
+
+            t += 'Precautions given and contraindications checked for EPT';
+            $('GeneratedText').value = t;
+        }
+
+        function buildExercisePanel() {
+            var html = '';
+            for (var p = 1; p <= NUM_PHASES; p++) {
+                var ph = PHASES[p];
+                var cur = (p === st.phase);
+                html += '<div class="tfcc-ex-phase' + (cur ? ' tfcc-current' : '') + '">';
+                html += '<div class="tfcc-ex-phase-header" data-ul-toggle="' + p + '">';
+                html += '<span class="tfcc-chevron' + (cur ? '' : ' tfcc-collapsed') + '"></span>';
+                html += '<span class="tfcc-ex-phase-label">Phase ' + p + ' \u2013 ' + esc(ph.title) + ' <small>(' + ph.weeks + ')</small></span>';
+                if (cur) html += '<span class="tfcc-cur-badge">Current</span>';
+                html += '<button type="button" class="tfcc-selall" data-ul-selall="' + p + '">Select All</button>';
+                html += '</div>';
+                html += '<div class="tfcc-ex-list' + (cur ? '' : ' tfcc-hidden') + '" id="' + P + 'ExList' + p + '">';
+                for (var code in ph.exercises) {
+                    var ex = ph.exercises[code];
+                    var cbId = P + '_cb_' + code;
+                    html += '<div class="tfcc-ex-item">';
+                    html += '<input type="checkbox" id="' + cbId + '" data-ul-code="' + code + '"' + (selected[code] ? ' checked' : '') + '>';
+                    html += '<label for="' + cbId + '">' + esc(ex.name) + unitBadge(ex.unit) + '</label>';
+                    if (p > st.phase) html += '<span class="tfcc-later">Later phase</span>';
+                    html += '<span class="tfcc-code">' + code + '</span>';
+                    html += '</div>';
+                }
+                html += '</div></div>';
+            }
+            $('ExPanel').innerHTML = html;
+        }
+
+        function togglePhase(p) {
+            var list = $('ExList' + p); if (!list) return;
+            var chev = list.previousElementSibling.querySelector('.tfcc-chevron');
+            list.classList.toggle('tfcc-hidden');
+            var hidden = list.classList.contains('tfcc-hidden');
+            if (chev) {
+                if (hidden) chev.classList.add('tfcc-collapsed');
+                else chev.classList.remove('tfcc-collapsed');
+            }
+        }
+
+        function toggleExercise(code, checked) {
+            if (checked) {
+                selected[code] = makeSel(code);
+                if (selected[code].phase > st.phase) {
+                    showToast('Note: ' + code + ' is from Phase ' + selected[code].phase + ' (later than current Phase ' + st.phase + ')');
+                }
+            } else {
+                delete selected[code];
+            }
+            refreshSelected();
+        }
+
+        function selectAllPhase(p) {
+            var codes = Object.keys(PHASES[p].exercises);
+            var all = codes.every(function (c) { return !!selected[c]; });
+            codes.forEach(function (c) {
+                if (all) delete selected[c];
+                else if (!selected[c]) selected[c] = makeSel(c);
+                var cb = $('_cb_' + c); if (cb) cb.checked = !all;
+            });
+            if (!all && p > st.phase) showToast('Note: Phase ' + p + ' exercises are later than current Phase ' + st.phase);
+            refreshSelected();
+        }
+
+        function removeExercise(code) {
+            delete selected[code];
+            var cb = $('_cb_' + code); if (cb) cb.checked = false;
+            refreshSelected();
+        }
+
+        function clearExercises() {
+            selected = {};
+            var cbs = root.querySelectorAll('[data-ul-code]');
+            for (var i = 0; i < cbs.length; i++) cbs[i].checked = false;
+            refreshSelected();
+        }
+
+        function numInput(label, field, code, val, min, max, ph) {
+            return ' <label>' + label + ' <input type="number" value="' + val + '" min="' + min + '" max="' + max + '"' +
+                   (ph ? ' placeholder="' + ph + '"' : '') + ' data-ul-field="' + field + '" data-ul-fcode="' + code + '"></label>';
+        }
+
+        function refreshSelected() {
+            var keys = Object.keys(selected);
+            $('Count').textContent = keys.length;
+            $('BtnQR').disabled = !keys.length;
+            var el = $('SelectedList');
+
+            if (!keys.length) {
+                el.innerHTML = '<div class="tfcc-empty-msg">No exercises selected yet.</div>';
+            } else {
+                var html = '';
+                keys.forEach(function (code) {
+                    var s = selected[code];
+                    html += '<div class="tfcc-sel-ex">';
+                    html += '<span class="tfcc-sel-name">' + esc(s.name) + ' <span class="tfcc-code">' + code + '</span><span class="tfcc-ptag">P' + s.phase + '</span></span>';
+                    switch (s.unit) {
+                        case 'breathing':    html += numInput('Breathing Cycles', 'breathingCycles', code, s.breathingCycles || 5, 1, 30); break;
+                        case 'minutes':      html += numInput('Minutes', 'minutes', code, s.minutes || 10, 1, 60); break;
+                        case 'reps':         html += numInput('Reps', 'reps', code, s.reps || 5, 1, 50); break;
+                        case 'seconds-sets':
+                            html += numInput('Sets', 'sets', code, s.sets || 3, 1, 10);
+                            html += numInput('Seconds', 'seconds', code, s.seconds || 30, 5, 120);
+                            break;
+                        default:
+                            html += numInput('Sets', 'sets', code, s.sets || 3, 1, 10);
+                            html += numInput('Reps', 'reps', code, s.reps || 10, 1, 30);
+                            html += numInput('Hold(s)', 'hold', code, s.hold || '', 0, 60, '-');
+                    }
+                    html += ' <label>Freq <select data-ul-field="freq" data-ul-fcode="' + code + '">';
+                    FREQ_OPTS.forEach(function (f) {
+                        html += '<option value="' + f[0] + '"' + (s.freq === f[0] ? ' selected' : '') + '>' + f[1] + '</option>';
+                    });
+                    html += '</select></label>';
+                    html += ' <button type="button" class="tfcc-remove" data-ul-remove="' + code + '">&#x2715;</button>';
+                    html += '</div>';
+                });
+                el.innerHTML = html;
+            }
+            updateRecordText();
+            hideQR();
+        }
+
+        function hideQR() {
+            var out = $('QrOutput');
+            if (out) out.style.display = 'none';
+            cleanupPrint();
+        }
+
+        function buildURL() {
+            var parts = Object.keys(selected).map(function (k) { return encodeEx(k, selected[k]); });
+            return BASE_URL + '/plan.html?ex=' + parts.join(',');
+        }
+
+        function generateQR() {
+            if (!Object.keys(selected).length) return;
+            var url = buildURL();
+            $('UrlBox').textContent = url;
+            var qrDiv = $('Qrcode');
+            qrDiv.innerHTML = '';
+            if (typeof QRCode !== 'undefined') {
+                try {
+                    new QRCode(qrDiv, {
+                        text: url, width: 256, height: 256,
+                        colorDark: '#2c3e50', colorLight: '#ffffff',
+                        correctLevel: QRCode.CorrectLevel.M
+                    });
+                } catch (err) {
+                    qrDiv.innerHTML = '<p style="color:#e74c3c;font-weight:bold;">QR error: ' + esc(err.message || err) + '</p>';
+                }
+            } else {
+                qrDiv.innerHTML = '<p style="color:#e74c3c;font-weight:bold;">\u26A0\uFE0F QR library not loaded. Paste the QRCode library script (not a CDN link) in the marked "INSERT YOUR QR CODE LIBRARY HERE" section, then reload.</p>';
+            }
+            var out = $('QrOutput');
+            out.style.display = 'block';
+            if (out.scrollIntoView) out.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function validateUntil() {
+            var raw = $('UntilDate').value.trim();
+            var d = parseDMY(raw);
+            hideUntilError();
+            if (d === false) {
+                showUntilError(/^\d{2}\/\d{2}\/\d{4}$/.test(raw) ? 'Invalid calendar date.' : 'Please enter the date in dd/mm/yyyy format, or leave blank.');
+                return false;
+            }
+            if (d && d < todayMidnight()) {
+                showUntilError('The end date cannot be earlier than today.');
+                return false;
+            }
+            return true;
+        }
+
+        function printPlan() {
+            if (!validateUntil()) { $('UntilDate').focus(); return; }
+            var until = getUntilDate();
+
+            var qrDiv = $('Qrcode');
+            var canvas = qrDiv.querySelector('canvas');
+            var img = qrDiv.querySelector('img');
+            var src = '';
+            if (canvas) { try { src = canvas.toDataURL('image/png'); } catch (e) {} }
+            if (!src && img && img.src) src = img.src;
+            var qrHtml = src ? '<img src="' + src + '" alt="QR code">' : qrDiv.innerHTML;
+
+            var ph = PHASES[st.phase];
+            var untilHtml = until
+                ? '<strong>' + fmtDateZh(until) + '</strong>'
+                : '<span class="ps-line ps-year"></span>\u5E74<span class="ps-line"></span>\u6708<span class="ps-line"></span>\u65E5';
+
+            var html =
+                '<div class="ps-phase">' + cfg.zhName + ' \u5FA9\u5EB7\u904B\u52D5 \u2013 \u7B2C ' + st.phase + ' \u968E\u6BB5</div>' +
+                '<div class="ps-phase-en">' + esc(cfg.enName) + ' \u2013 Phase ' + st.phase + ': ' + esc(ph.title) + ' (' + esc(ph.weeks) + ')</div>' +
+                '<div class="ps-qr">' + qrHtml +
+                    '<div class="ps-qr-caption">\u8ACB\u6383\u63CF\u4EE5\u4E0A\u4E8C\u7DAD\u78BC\uFF0C\u67E5\u770B\u4F60\u7684\u5BB6\u5C45\u904B\u52D5</div></div>' +
+                '<div class="ps-until">\u8ACB\u6301\u7E8C\u9032\u884C\u4EE5\u4E0A\u904B\u52D5\u76F4\u81F3\uFF1A' + untilHtml + '</div>';
+
+            cleanupPrint();
+            var sheet = document.createElement('div');
+            sheet.id = PRINT_ID;
+            sheet.setAttribute('lang', 'zh-Hant');
+            sheet.innerHTML = html;
+            document.body.appendChild(sheet);
+            document.body.classList.add(PRINT_CLASS);
+            window.print();
+        }
+
+        $('InjuryDate').addEventListener('keydown', function (e) { if (e.key === 'Enter') generateProtocol(); });
+
+        var untilInput = $('UntilDate');
+        untilInput.addEventListener('input', function () {
+            hideUntilError();
+            updateRecordText();
+        });
+        untilInput.addEventListener('blur', function () { validateUntil(); });
+        untilInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') validateUntil(); });
+
+        function closestAttr(el, attr) {
+            while (el && el !== root) {
+                if (el.nodeType === 1 && el.hasAttribute(attr)) return el;
+                el = el.parentNode;
+            }
+            return null;
+        }
+        function closestId(el, id) {
+            while (el && el !== root) {
+                if (el.id === id) return el;
+                el = el.parentNode;
+            }
+            return null;
+        }
+
+        root.addEventListener('click', function (e) {
+            var t = e.target, b;
+            if ((b = closestAttr(t, 'data-ul-selall'))) { e.preventDefault(); e.stopPropagation(); selectAllPhase(parseInt(b.getAttribute('data-ul-selall'), 10)); return; }
+            if ((b = closestAttr(t, 'data-ul-toggle'))) { togglePhase(b.getAttribute('data-ul-toggle')); return; }
+            if ((b = closestAttr(t, 'data-ul-remove'))) { removeExercise(b.getAttribute('data-ul-remove')); return; }
+            if (closestId(t, P + 'BtnGenerate')) { generateProtocol(); return; }
+            if (closestId(t, P + 'BtnCopyText')) { copyToClipboard($('GeneratedText').value, 'Copied to clipboard!'); return; }
+            if (closestId(t, P + 'BtnQR')) { generateQR(); return; }
+            if (closestId(t, P + 'BtnClear')) { clearExercises(); return; }
+            if (closestId(t, P + 'BtnCopyLink')) { copyToClipboard($('UrlBox').textContent, 'Link copied!'); return; }
+            if (closestId(t, P + 'BtnPrint')) { printPlan(); return; }
+        });
+
+        root.addEventListener('change', function (e) {
+            var t = e.target;
+            if (t.hasAttribute('data-ul-code')) { toggleExercise(t.getAttribute('data-ul-code'), t.checked); return; }
+            if (t.hasAttribute('data-ul-field')) {
+                var code = t.getAttribute('data-ul-fcode');
+                var field = t.getAttribute('data-ul-field');
+                if (selected[code]) {
+                    selected[code][field] = (t.tagName === 'SELECT') ? t.value : (t.value === '' ? '' : +t.value);
+                    updateRecordText();
+                    hideQR();
+                }
+                return;
+            }
+            if (t.id === P + 'PhaseOverride') { if (st.phase) generateProtocol(); return; }
+        });
+
+        return true;
+    }
+
+    /* =================================================================
+       SAFE START
+       ================================================================= */
+    function reportError(cfg, err) {
+        var notice = document.getElementById(cfg.prefix + 'LoadError');
+        if (notice) {
+            notice.style.display = 'block';
+            notice.textContent = cfg.enName + ' script error: ' + (err && err.message ? err.message : String(err)) +
+                ' \u2013 please send a screenshot of this message to the developer.';
+        }
+        if (window.console && console.error) console.error(err);
+    }
+
+    function startTool(cfg) {
+        var notice = document.getElementById(cfg.prefix + 'LoadError');
+        try {
+            var ok = createWristTool(cfg);
+            if (ok === false) {
+                window.addEventListener('load', function () {
+                    try { if (createWristTool(cfg) && notice) notice.style.display = 'none'; }
+                    catch (err2) { reportError(cfg, err2); }
+                });
+                return;
+            }
+            if (notice) notice.style.display = 'none';
+        } catch (err) {
+            reportError(cfg, err);
+        }
+    }
+
+    function boot() { TOOLS.forEach(startTool); }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+    } else {
+        boot();
+    }
+})();
+</script>
+</section>
