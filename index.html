@@ -105,6 +105,8 @@
         border-bottom-color: #f59e0b;}
     .protocol-tab.active[data-target="panel-mn"]{color: #4338ca;
         border-bottom-color: #6366f1;}
+    .protocol-tab.active[data-target="panel-thr"]{color: #be123c;
+        border-bottom-color: #e11d48;}
     .protocol-tab.active[data-target="panel-kss"]{color: #1d4ed8;
         border-bottom-color: #3b82f6;}
     .protocol-tab.active[data-target="panel-ksfa"]{color: #15803d;
@@ -957,6 +959,49 @@
         vertical-align: middle;
         white-space: nowrap;}
 
+    /* ============================================================
+       TOTAL HIP REPLACEMENT TAB (ROSE THEME)
+       ============================================================ */
+    #panel-thr .acl-header{background-color: #fff1f2;
+        border-left-color: #e11d48;}
+    #panel-thr .acl-header h1{color: #881337;}
+    #panel-thr .acl-header p{color: #be123c;}
+    #panel-thr .acl-input:focus,
+    #panel-thr .tfcc-select:focus{outline: none;
+        border-color: #e11d48;
+        box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.15);
+        background-color: #ffffff;}
+    #panel-thr .acl-btn{background-color: #be123c;}
+    #panel-thr .acl-btn:hover{background-color: #881337;}
+    #panel-thr .thr-options{margin-top: 16px;}
+    #panel-thr .week-selector-bar{background-color: #ffe4e6;
+        border-color: #fda4af;}
+    #panel-thr .week-selector-bar label{color: #881337;}
+    #panel-thr .week-start-info strong{color: #881337;}
+    #panel-thr .status-bar{background-color: #fff1f2;
+        border-color: #fecdd3;}
+    #panel-thr .status-title h2{color: #881337;}
+    #panel-thr .status-title p{color: #be123c;}
+    #panel-thr .days-badge{color: #be123c;
+        border-color: #fda4af;}
+    #panel-thr .tfcc-phase-pill{background: #be123c;}
+    #panel-thr .ul-phase-start{border-color: #fda4af;}
+    #panel-thr .ul-phase-start strong{color: #881337;}
+    #panel-thr .info-box li.thr-sub{margin-left: 18px;
+        list-style-type: circle;}
+    #panel-thr .info-box li.thr-head{list-style: none;
+        margin-left: -16px;
+        margin-top: 8px;
+        font-weight: 700;}
+    #panel-thr .info-box li.thr-head:first-child{margin-top: 0;}
+    #panel-thr .thr-norms{margin-top: 12px; font-size: 13px;}
+    #panel-thr .thr-norms summary{cursor: pointer; font-weight: 600; color: #78350f;}
+    #panel-thr .thr-norms p{margin: 6px 0; color: #555; font-size: 12px;}
+    #panel-thr .thr-norms table{border-collapse: collapse; width: 100%; background: #ffffff;}
+    #panel-thr .thr-norms th,
+    #panel-thr .thr-norms td{border: 1px solid #e5e7eb; padding: 4px 6px; text-align: center;}
+    #panel-thr .thr-norms th{background: #fef3c7; color: #78350f;}
+
     /* ===== UPPER LIMB PRINT SHEET (QR + phase + until date, Traditional Chinese) ===== */
     @media screen{#ulPrintSheet{display: none !important;}}
     @media print{
@@ -1280,7 +1325,7 @@
             </button>
             <button type="button" class="region-btn active" data-region="ll">
                 🦵 Lower Limb
-                <small>ACL · TA · Meniscus</small>
+                <small>ACL · TA · Meniscus · THR</small>
             </button>
             <button type="button" class="region-btn" data-region="om">
                 📊 Outcome Measures
@@ -1300,6 +1345,7 @@
             <button type="button" class="protocol-tab active" data-target="panel-acl">ACL Reconstruction</button>
             <button type="button" class="protocol-tab" data-target="panel-ta">TA Repair</button>
             <button type="button" class="protocol-tab" data-target="panel-mn">Meniscus Repair</button>
+            <button type="button" class="protocol-tab" data-target="panel-thr">Total Hip Replacement</button>
         </div>
 
         <!-- OUTCOME MEASURE TABS -->
@@ -1557,6 +1603,124 @@
 
             <div id="mn-emptyState" class="empty-state">
                 <p>Please select the protocol, enter an operation date (dd/mm/yyyy) and click Enter to begin.</p>
+            </div>
+        </div>
+
+        <!-- ===================== TOTAL HIP REPLACEMENT PANEL (LL) ===================== -->
+        <div id="panel-thr" class="protocol-panel">
+            <div class="acl-header">
+                <h1>PWH Physio Total Hip Replacement (THR) Rehab Protocol</h1>
+                <p>Enter the operation date, surgical approach and patient group to generate goals, interventions, precautions and criteria for any post-op week.</p>
+            </div>
+
+            <div class="acl-input-section">
+                <label class="acl-label" for="thr-opDate">Operation Date (dd/mm/yyyy)</label>
+                <div class="acl-controls">
+                    <input type="text" id="thr-opDate" placeholder="dd/mm/yyyy" maxlength="10" class="acl-input" inputmode="numeric" autocomplete="off">
+                    <button type="button" id="thr-btnGenerate" class="acl-btn">Enter</button>
+                </div>
+
+                <div class="tfcc-row thr-options">
+                    <div class="tfcc-field">
+                        <label class="acl-label" for="thr-approach">Surgical approach</label>
+                        <select id="thr-approach" class="tfcc-select">
+                            <option value="posterior">Posterior</option>
+                            <option value="anterior">Anterior / anterolateral</option>
+                            <option value="lateral">Direct lateral</option>
+                        </select>
+                    </div>
+                    <div class="tfcc-field">
+                        <label class="acl-label" for="thr-group">Patient group</label>
+                        <select id="thr-group" class="tfcc-select">
+                            <option value="geriatric">Geriatric / general</option>
+                            <option value="active">Physically active / young</option>
+                        </select>
+                    </div>
+                    <div class="tfcc-field">
+                        <label class="acl-label" for="thr-phaseSel">Phase</label>
+                        <select id="thr-phaseSel" class="tfcc-select">
+                            <option value="auto">Auto (by timeline)</option>
+                            <option value="p1">Phase 1 &ndash; Early phase (Wk 0&ndash;6)</option>
+                            <option value="p1prog">Phase 1 &ndash; Progression</option>
+                            <option value="p2">Phase 2 &ndash; Intermediate strengthening (Wk 7&ndash;12)</option>
+                            <option value="p3">Phase 3 &ndash; Return to recreational sports (Wk 13&ndash;24, active only)</option>
+                        </select>
+                    </div>
+                </div>
+                <p class="acl-helper-text">Format: Day/Month/Year (e.g., 25/01/2024). Progression is criteria-based &ndash; select a phase manually to hold the patient in an earlier phase if the criteria are not yet met. Phase 1 progression is selected manually.</p>
+                <p id="thr-dateError" class="acl-error">Invalid date format.</p>
+            </div>
+
+            <div id="thr-outputContainer" class="acl-output">
+                <div class="week-selector-bar">
+                    <label for="thr-weekSelector">View programme for:</label>
+                    <select id="thr-weekSelector"></select>
+                    <span class="week-start-info">
+                        First day of this week: <strong id="thr-weekStartDate">--</strong>
+                    </span>
+                </div>
+
+                <div class="status-bar">
+                    <div class="status-title">
+                        <h2 id="thr-weekHeader">Post-Operation - Week</h2>
+                        <p id="thr-dayRange">Day range</p>
+                        <span class="tfcc-phase-pill" id="thr-phasePill">Phase</span>
+                        <span class="ul-phase-start">First day of this phase: <strong id="thr-phaseStartDate">--</strong></span>
+                    </div>
+                    <div class="days-badge">
+                        <span id="thr-daysPastBadge">0 Days Post-Op</span>
+                    </div>
+                </div>
+
+                <div class="tfcc-notes" id="thr-notes"><ul id="thr-notesList"></ul></div>
+
+                <div class="info-grid">
+                    <div>
+                        <div class="info-box box-green">
+                            <h3>Goals</h3>
+                            <ul id="thr-goalList"></ul>
+                        </div>
+                        <div class="info-box box-red">
+                            <h3>Precautions &amp; ROM Limits</h3>
+                            <ul id="thr-precautionList"></ul>
+                        </div>
+                        <div id="thr-criteriaBox" class="info-box box-amber">
+                            <h3>Criteria</h3>
+                            <div id="thr-criteriaContent" class="criteria-content"></div>
+                            <details id="thr-cstNorms" class="thr-norms" style="display:none;">
+                                <summary>Show HK norms: 30-second chair stand test (reference only)</summary>
+                                <p>Normative values of Hong Kong community-dwelling elders (mean &plusmn; SD). Chair with a 17-inch seat height; arms crossed over the chest.</p>
+                                <table>
+                                    <tr><th>Age (yr)</th><th>Female</th><th>Male</th></tr>
+                                    <tr><td>60&ndash;64</td><td>12.3 &plusmn; 4.2</td><td>14.0 &plusmn; 4.3</td></tr>
+                                    <tr><td>65&ndash;69</td><td>11.3 &plusmn; 3.5</td><td>12.9 &plusmn; 4.6</td></tr>
+                                    <tr><td>70&ndash;74</td><td>10.1 &plusmn; 3.8</td><td>11.6 &plusmn; 3.3</td></tr>
+                                    <tr><td>75&ndash;79</td><td>9.4 &plusmn; 3.4</td><td>11.3 &plusmn; 4.4</td></tr>
+                                    <tr><td>80&ndash;84</td><td>9.3 &plusmn; 3.1</td><td>11.1 &plusmn; 4.2</td></tr>
+                                    <tr><td>85&ndash;89</td><td>8.3 &plusmn; 2.4</td><td>8.1 &plusmn; 4.0</td></tr>
+                                    <tr><td>90+</td><td>7.9 &plusmn; 2.7</td><td>5.8 &plusmn; 2.6</td></tr>
+                                </table>
+                            </details>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="info-box box-indigo">
+                            <h3>Interventions</h3>
+                            <ul id="thr-interventionList"></ul>
+                        </div>
+                        <div>
+                            <div class="copy-header">
+                                <span class="copy-label">Generated Treatment Record Text</span>
+                                <button type="button" id="thr-btnCopy" class="btn-copy-small">Copy to Clipboard</button>
+                            </div>
+                            <textarea id="thr-generatedText" class="generated-text" readonly></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="thr-emptyState" class="empty-state">
+                <p>Please select the surgical approach and patient group, enter an operation date (dd/mm/yyyy) and click Enter to begin.</p>
             </div>
         </div>
 
@@ -2203,7 +2367,7 @@
     <div id="aclToast" class="acl-toast"></div>
 </div>
 
-<!-- ===================== MAIN SCRIPT: ACL / TA / MENISCUS / KSS / KSFA / NOMOGRAM / TABS ===================== -->
+<!-- ===================== MAIN SCRIPT: ACL / TA / MENISCUS / THR / KSS / KSFA / NOMOGRAM / TABS ===================== -->
 <script data-skip-moving="true">
 (function(){
     /* ============================================================
@@ -3267,6 +3431,479 @@
     }
 
     /* ============================================================
+       TOTAL HIP REPLACEMENT TOOL  (PWH-PT-PC-PT-027 v01)
+       List items:  "> text" = sub-point of the item above
+                    "text:"  = heading
+       Phase by post-op week: Wk 0-6 Phase 1, Wk 7-12 Phase 2,
+       Wk 13+ Phase 3 (active) / Phase 2 endpoint (geriatric).
+       Phase 1 progression is selected manually.
+       ============================================================ */
+    function initTHRTool(){
+        var THR_MAX_WEEK = 52;
+
+        var APPROACH_NAMES = { posterior: "Posterior", anterior: "Anterior / anterolateral", lateral: "Direct lateral" };
+        var GROUP_NAMES = { geriatric: "Geriatric / general", active: "Physically active / young" };
+
+        var PRECAUTIONS = {
+            posterior: [
+                "Posterior approach:",
+                "No hip flexion > 90°",
+                "No hip adduction and internal rotation beyond neutral",
+                "No combination of the above motions"
+            ],
+            anterior: [
+                "Anterior / anterolateral approach:",
+                "No hip extension beyond neutral",
+                "No hip external rotation beyond neutral",
+                "No hip adduction"
+            ],
+            lateral: [
+                "Direct lateral approach:",
+                "No hip extension beyond neutral",
+                "No hip external rotation beyond neutral",
+                "No hip abduction or adduction"
+            ]
+        };
+        var PRECAUTIONS_COMMON = [
+            "Duration of precautions: 6 weeks",
+            "Precautions such as prop-up angle, proper use of abduction pillow and/or hi-lo chair should comply with the current existing protocol in PWH"
+        ];
+        var AROM_RANGE = {
+            posterior: ["> Hip flexion < 90°", "> Hip abduction and extension range as tolerated", "> No adduction past midline"],
+            anterior: ["> Hip extension < neutral", "> Hip flexion range as tolerated", "> Hip abduction range as tolerated"],
+            lateral: ["> Hip extension < neutral", "> Hip flexion range as tolerated"]
+        };
+
+        var P1_GOALS = [
+            "Protect healing tissue",
+            "Pain and edema control",
+            "DVT prevention",
+            "Improve pain-free ROM within precautions",
+            "Normalize muscle activation",
+            "Independent household ambulation and ADL without walking aid",
+            "Basic functional training"
+        ];
+        function p1Interventions(approach){
+            var isometric, nmesAbd;
+            if (approach === 'anterior'){
+                isometric = "Isometric quadriceps, hamstrings, gluteal, hip abductor and adductor exercises (hip abductors and adductors if allowed by surgeon)";
+                nmesAbd = "NMES to hip abductors if wound healed and if allowed by surgeon";
+            } else if (approach === 'lateral'){
+                isometric = "Isometric quadriceps, hamstrings and gluteal exercises";
+                nmesAbd = null;
+            } else {
+                isometric = "Isometric quadriceps, hamstrings, gluteal, hip abductor and adductor exercises";
+                nmesAbd = "NMES to hip abductors if wound healed";
+            }
+            var items = [
+                "Deep breathing and coughing (B&C) exercises",
+                "Ankle and toe exercises",
+                "Cryotherapy + PEMF",
+                "Manual therapy for lower limb pain and edema control",
+                "Hip AAROM / AROM exercises"
+            ].concat(AROM_RANGE[approach], [
+                isometric,
+                "Hook-lying marches, heel slides",
+                "Bridging exercises",
+                "Upper limb aerobic exercises",
+                "Education to patient and caregiver on arthroplasty precautions, proper transfer skills and ambulation support",
+                "Review transfer skills and encourage early mobilization",
+                "Weight shifting and gait training",
+                "> Gradual weaning of walking aid between Weeks 2–3 if gait pattern is stable and symmetrical",
+                "NMES to quadriceps with static quadriceps exercise"
+            ]);
+            if (nmesAbd) items.push(nmesAbd);
+            items = items.concat([
+                "Standing hamstring curls",
+                "Passive hip stretching within precautions",
+                "Stairs and slope training"
+            ]);
+            return items;
+        }
+        var P1_PROG_GOALS = [
+            "Progressively improve LL strength",
+            "Early start of balance training",
+            "Early start of endurance and cardiovascular training"
+        ];
+        var P1_PROG_APPROACH = {
+            posterior: ["> Hip abduction in side-lying", "> Hip extension in prone", "> Clamshell exercises with pillow between knees (blocking adduction)", "> Bridge progressions (DL → SL)"],
+            anterior: ["> Straight leg raise in supine with hip flexion", "> Hip abduction in side-lying"],
+            lateral: ["> Straight leg raise in supine with hip flexion"]
+        };
+        function p1Progression(approach){
+            return ["Progression:", "Hip AROM exercises with long-arc / free-weight strengthening"].concat(P1_PROG_APPROACH[approach], [
+                "Monark cycling without resistance, raised seat, hip flexion < 90°",
+                "Standing hip marching",
+                "Step-ups (forward, lateral) & step-downs",
+                "Calf raises",
+                "SCIFIT with backseat posteriorly tilted, hip flexion < 90°",
+                "Single-leg balance on level ground",
+                "Aquatic therapy once wound healed with MD clearance"
+            ]);
+        }
+        var P1_CRITERIA = [
+            "Criteria to progress to Phase 2:",
+            "Normalized gait pattern for household distances without walking aid",
+            "Minimal to no reactive pain and swelling with ADLs and exercises",
+            "Normalized muscle activation and isolation"
+        ];
+
+        var P2_GOALS = [
+            "Restore full PROM and AROM (with guarded progression)",
+            "Further enhance strength of LL musculature",
+            "Normalize postural / pelvic control",
+            "Advanced balance training",
+            "Normalize walking speed for community distances",
+            "Tolerate ADLs without pain or limitation"
+        ];
+        var P2_PRECAUTIONS = ["Take off all directional precautions specific to the surgical approach"];
+        var P2_INTERVENTIONS = [
+            "Soft tissue mobilization, esp. TFL, adductors and rectus femoris",
+            "Mini-squats to 70° hip flexion",
+            "Resisted side stepping (TheraBand around knees → ankles)",
+            "Standing hip extension and abduction (TheraBand around knees → ankles)",
+            "Minipress machine",
+            "SCIFIT machine",
+            "Single-leg proprioceptive training on unstable surface"
+        ];
+        var P2_FROM_WK10 = [
+            "Exercise progression from Week 10 (10/52):",
+            "Monark cycling with light resistance",
+            "Hip external rotation strengthening: clamshells, quadruped hydrants",
+            "Mini-squats with hip flexion > 70°",
+            "Backward walking",
+            "Single-leg proprioceptive training on unstable surface with perturbation"
+        ];
+        var P2_ACTIVE_EX = [
+            "Exercise progression for physically active / young patients:",
+            "Machine leg press",
+            "Machine hamstring curls and quadriceps strengthening",
+            "4-way hip strengthening machine",
+            "Calf raises on leg press machine",
+            "Treadmill (brisk walking program)"
+        ];
+        var P2_ACTIVE_CRITERIA = [
+            "Criteria to progress to Phase 3 (physically active / young patients):",
+            "Symmetrical and pain-free hip ROM to meet the demands of the patient’s activities",
+            "Good (> 4/5) lower extremity strength",
+            "Symmetrical DL squat to 70° knee flexion",
+            "Good movement quality on Forward Step Down Test (8-inch step)",
+            "Normalized gait pattern for community ambulation distances"
+        ];
+        var GERIATRIC_DISCHARGE = [
+            "Criteria to discharge (geriatric patients):",
+            "Symmetrical and pain-free hip ROM to meet the demands of the patient’s activities",
+            "Good (> 4/5) lower extremity strength",
+            "Symmetrical DL squat to 70° knee flexion",
+            "Normalized gait pattern for community ambulation distances",
+            "Age- and gender-matched 30-second chair stand test performance",
+            "Timed Up and Go Test < 13.5 seconds"
+        ];
+
+        var P3_GOALS = [
+            "Correct compensatory movement patterns with higher-level multi-planar strengthening activities",
+            "Optimize neuromuscular control and proprioception",
+            "Increase volume / intensity of aerobic activities",
+            "Gradual return to recreational sports (low–moderate impact)"
+        ];
+        var P3_INTERVENTIONS = [
+            "Passive hip stretching if full PROM not achieved",
+            "Continue progressive LL strengthening: slow → fast, simple → complex, stable → unstable, low → high force",
+            "> DL → SL for machine strengthening",
+            "> Single-leg squat with weight",
+            "Progress core stability tasks with emphasis on rotational and side-support tasks",
+            "> Side planks, cable crossovers, kneeling chops / lifts, plank over BOSU ball",
+            "Proprioception: vary surfaces, add perturbations, include a variety of positions",
+            "Cardiovascular training",
+            "> Resisted elliptical"
+        ];
+        var P3_CRITERIA = [
+            "Criteria for return to low–moderate impact sports:",
+            "Full, functional, pain-free ROM",
+            "LSI > 80% for quadriceps, hamstring and gluteal strength",
+            "10 forward and lateral step-downs from 8-inch step with proper alignment",
+            "Demonstrates ability to simulate functional sport-specific movements",
+            "Squat 150% body weight on leg press with 90° hip flexion",
+            "Criteria for return to high impact sports:",
+            "MD clearance required at the last check-up",
+            "LSI > 90% for quadriceps, hamstring and gluteal strength",
+            "SL leg press > 90% body weight",
+            "Demonstrates ability to simulate functional sport-specific movements",
+            "Patient-reported outcome measures: score ≥ 90%"
+        ];
+
+        var PHASE_RANK = { p1: 1, p1prog: 1.5, p2: 2, p3: 3 };
+        var PHASE_LABEL = { p1: "Phase 1", p1prog: "Phase 1 (progression)", p2: "Phase 2", p3: "Phase 3" };
+        var PHASE_START_DAY = { p1: 0, p1prog: 0, p2: 49, p3: 91 };
+
+        function buildContent(phase, weekNum, approach, group){
+            var d = { phase: "", goals: [], precautions: [], interventions: [], criteria: [], showNorms: false };
+            if (phase === "p1" || phase === "p1prog"){
+                d.phase = (phase === "p1")
+                    ? "Phase 1 \u2013 Early Phase (Post-op 0\u20136/52)"
+                    : "Phase 1 \u2013 Early Phase, Progression (Post-op 0\u20136/52)";
+                d.goals = P1_GOALS.slice();
+                d.precautions = PRECAUTIONS[approach].concat(PRECAUTIONS_COMMON);
+                d.interventions = p1Interventions(approach);
+                if (phase === "p1prog"){
+                    d.goals = d.goals.concat(P1_PROG_GOALS);
+                    d.interventions = d.interventions.concat(p1Progression(approach));
+                }
+                d.criteria = P1_CRITERIA.slice();
+            } else if (phase === "p2"){
+                d.phase = "Phase 2 \u2013 Intermediate Strengthening Phase (Post-op 7\u201312/52)";
+                if (weekNum >= 12 && group === "geriatric") d.phase += " \u2013 rehabilitation period terminates at 3 months post-op";
+                d.goals = P2_GOALS.slice();
+                d.precautions = P2_PRECAUTIONS.slice();
+                d.interventions = P2_INTERVENTIONS.slice();
+                if (weekNum >= 10) d.interventions = d.interventions.concat(P2_FROM_WK10);
+                if (group === "active"){
+                    d.interventions = d.interventions.concat(P2_ACTIVE_EX);
+                    d.criteria = P2_ACTIVE_CRITERIA.slice();
+                } else {
+                    d.criteria = GERIATRIC_DISCHARGE.slice();
+                    d.showNorms = true;
+                }
+            } else {
+                d.phase = "Phase 3 \u2013 Return to Recreational Sports Phase (Post-op 13\u201324/52)";
+                if (weekNum >= 24) d.phase += " \u2013 extended up to 1 year if required";
+                d.goals = P3_GOALS.slice();
+                d.precautions = [];
+                d.interventions = P3_INTERVENTIONS.slice();
+                d.criteria = P3_CRITERIA.slice();
+            }
+            return d;
+        }
+
+        function datePhaseForWeek(w, group){
+            if (w <= 6) return "p1";
+            if (w <= 12) return "p2";
+            return group === "active" ? "p3" : "p2";
+        }
+
+        function resolvePhase(weekNum, o){
+            var datePhase = datePhaseForWeek(weekNum, o.group);
+            var res = { phase: datePhase, datePhase: datePhase, held: false, notes: [] };
+            if (o.phaseSel === 'auto') return res;
+            if (o.phaseSel === 'p3' && o.group !== 'active'){
+                res.notes.push('Phase 3 is for physically active / young patients only \u2013 showing the date-based phase (' + PHASE_LABEL[datePhase] + ').');
+            } else if (PHASE_RANK[o.phaseSel] > Math.max(PHASE_RANK[datePhase], datePhase === 'p1' ? 1.5 : 0)){
+                res.notes.push(PHASE_LABEL[o.phaseSel] + ' cannot be ahead of the date-based phase for Week ' + weekNum + ' \u2013 showing ' + PHASE_LABEL[datePhase] + '.');
+            } else {
+                res.phase = o.phaseSel;
+                if (PHASE_RANK[res.phase] < PHASE_RANK[datePhase]){
+                    res.held = true;
+                    res.notes.push('Held in ' + PHASE_LABEL[res.phase] + ' by therapist (date-based: ' + PHASE_LABEL[datePhase] + ') \u2013 criteria to progress not yet met.');
+                } else if (res.phase === 'p1prog'){
+                    res.notes.push('Phase 1 progression selected by therapist.');
+                }
+            }
+            return res;
+        }
+
+        function renderTHRList(elementId, items, emptyMsg){
+            var list = document.getElementById(elementId);
+            if (!list) return;
+            list.innerHTML = '';
+            if (!items || items.length === 0){
+                var empty = document.createElement('li');
+                empty.style.color = '#999';
+                empty.style.fontStyle = 'italic';
+                empty.innerText = emptyMsg || 'None specified';
+                list.appendChild(empty);
+                return;
+            }
+            items.forEach(function(item){
+                var li = document.createElement('li');
+                if (/^> /.test(item)){
+                    li.className = 'thr-sub';
+                    li.innerText = item.slice(2);
+                } else if (/:$/.test(item)){
+                    li.className = 'thr-head';
+                    li.innerText = item;
+                } else {
+                    li.innerText = item;
+                }
+                list.appendChild(li);
+            });
+        }
+
+        function listText(items){
+            if (!items || items.length === 0) return '- Nil';
+            return items.map(function(i){
+                if (/^> /.test(i)) return '   o ' + i.slice(2);
+                return /:$/.test(i) ? i : '- ' + i;
+            }).join('\n');
+        }
+
+        function getOpts(){
+            return {
+                approach: document.getElementById('thr-approach').value,
+                group: document.getElementById('thr-group').value,
+                phaseSel: document.getElementById('thr-phaseSel').value
+            };
+        }
+
+        var thrOpDateGlobal = null;
+        var thrActualDaysPast = 0;
+
+        function addDays(base, n){ var d = new Date(base.getTime()); d.setDate(d.getDate() + n); return d; }
+
+        function populateTHRWeekSelector(currentWeek){
+            var sel = document.getElementById('thr-weekSelector');
+            sel.innerHTML = '';
+            for (var i = 0; i <= THR_MAX_WEEK; i++){
+                var opt = document.createElement('option');
+                opt.value = i;
+                var label = 'Week ' + i;
+                var months = calendarMonthsBetween(thrOpDateGlobal, addDays(thrOpDateGlobal, i * 7));
+                if (months >= 3) label += ' / Month ' + months;
+                if (i === currentWeek) label += '  (current)';
+                opt.text = label;
+                if (i === currentWeek) opt.selected = true;
+                sel.appendChild(opt);
+            }
+        }
+
+        function renderTHRWeek(weekNum){
+            if (!thrOpDateGlobal) return;
+            var o = getOpts();
+            var r = resolvePhase(weekNum, o);
+            var data = buildContent(r.phase, weekNum, o.approach, o.group);
+            if (r.held) data.phase += ' \u2013 HELD';
+
+            var weekStartDay = weekNum * 7;
+            var weekStart = addDays(thrOpDateGlobal, weekStartDay);
+            var today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            /* Header */
+            document.getElementById('thr-weekStartDate').innerText = formatDateDDMMYYYY(weekStart);
+            document.getElementById('thr-weekHeader').innerText = 'Post-Operation Week ' + weekNum;
+            var m = calendarMonthsBetween(thrOpDateGlobal, weekStart);
+            var mt = m < 1 ? 'Less than 1 month post-op' : (m === 1 ? '1 month post-op' : m + ' months post-op');
+            document.getElementById('thr-dayRange').innerText = '(Day ' + weekStartDay + '\u2013' + (weekStartDay + 6) + ' \u00B7 ' + mt + ' \u00B7 '
+                + APPROACH_NAMES[o.approach] + ' approach \u00B7 ' + GROUP_NAMES[o.group] + ')';
+            var tm = calendarMonthsBetween(thrOpDateGlobal, today);
+            document.getElementById('thr-daysPastBadge').innerText = (tm < 3)
+                ? 'Day ' + thrActualDaysPast + ' \u00B7 Week ' + Math.floor(thrActualDaysPast / 7) + ' Post-Op (today)'
+                : 'Day ' + thrActualDaysPast + ' \u00B7 Month ' + tm + ' Post-Op (today)';
+            document.getElementById('thr-phasePill').innerText = data.phase;
+            var phaseStartDay = PHASE_START_DAY[r.phase];
+            document.getElementById('thr-phaseStartDate').innerText =
+                formatDateDDMMYYYY(addDays(thrOpDateGlobal, phaseStartDay)) + ' (Week ' + (phaseStartDay / 7) + ')';
+
+            /* Notes */
+            var notes = r.notes.slice();
+            if (!r.held && phaseStartDay > 0 && phaseStartDay === weekStartDay){
+                notes.push('Phase change this week: ' + PHASE_LABEL[r.phase] + ' starts on Day ' + phaseStartDay +
+                    ' (' + formatDateDDMMYYYY(addDays(thrOpDateGlobal, phaseStartDay)) + ').');
+            }
+            if (o.group === 'geriatric' && weekNum >= 13){
+                notes.push('Rehabilitation period terminates at 3 months post-op \u2013 consider discharge with outcome measures.');
+            }
+            if (o.group === 'active' && weekNum >= 25){
+                notes.push('Beyond the 24-week protocol timeline \u2013 Phase 3 may be extended up to 1 year if required.');
+            }
+            var notesList = document.getElementById('thr-notesList');
+            notesList.innerHTML = '';
+            notes.forEach(function(n){
+                var li = document.createElement('li');
+                li.innerText = n;
+                notesList.appendChild(li);
+            });
+            document.getElementById('thr-notes').style.display = notes.length ? 'block' : 'none';
+
+            /* Lists */
+            renderTHRList('thr-goalList', data.goals);
+            renderTHRList('thr-precautionList', data.precautions, 'No specific precautions listed in protocol for this phase');
+            renderTHRList('thr-interventionList', data.interventions);
+            renderCriteria('thr-criteriaContent', 'thr-criteriaBox', data.criteria);
+            document.getElementById('thr-cstNorms').style.display = data.showNorms ? 'block' : 'none';
+
+            /* Record text */
+            var t = 'THR \u2013 ' + APPROACH_NAMES[o.approach] + ' approach \u2013 ' + GROUP_NAMES[o.group] + '\n\n';
+            t += 'INTERVENTIONS:\n' + listText(data.interventions) + '\n\n';
+            if (r.phase === 'p1' || r.phase === 'p1prog'){
+                t += 'APPROACH PRECAUTIONS:\n' + listText(PRECAUTIONS[o.approach].slice(1).concat([PRECAUTIONS_COMMON[0]])) + '\n\n';
+            }
+            t += 'Precautions given and contraindications checked for EPT';
+            document.getElementById('thr-generatedText').value = t;
+        }
+
+        function generateTHRProtocol(){
+            var dateInputStr = document.getElementById('thr-opDate').value;
+            var errorMsg = document.getElementById('thr-dateError');
+            var match = dateInputStr.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+
+            if (!match){
+                errorMsg.innerText = "Please enter a valid date in dd/mm/yyyy format.";
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            var day = parseInt(match[1], 10);
+            var month = parseInt(match[2], 10) - 1;
+            var year = parseInt(match[3], 10);
+            var opDate = new Date(year, month, day);
+            var today = new Date();
+
+            if (opDate.getFullYear() !== year || opDate.getMonth() !== month || opDate.getDate() !== day){
+                errorMsg.innerText = "Invalid calendar date.";
+                errorMsg.style.display = 'block';
+                return;
+            }
+            opDate.setHours(0, 0, 0, 0);
+            today.setHours(0, 0, 0, 0);
+            var daysPast = Math.round((today - opDate) / 86400000);
+
+            if (daysPast < 0){
+                errorMsg.innerText = "Operation date cannot be in the future.";
+                errorMsg.style.display = 'block';
+                return;
+            }
+            errorMsg.style.display = 'none';
+
+            thrOpDateGlobal = opDate;
+            thrActualDaysPast = daysPast;
+            var currentWeek = Math.floor(daysPast / 7);
+            if (currentWeek > THR_MAX_WEEK) currentWeek = THR_MAX_WEEK;
+
+            document.getElementById('thr-emptyState').style.display = 'none';
+            var outputContainer = document.getElementById('thr-outputContainer');
+            outputContainer.classList.add('visible');
+            outputContainer.style.animation = 'none';
+            outputContainer.offsetHeight;
+            outputContainer.style.animation = 'fadeIn 0.5s ease-in-out';
+
+            populateTHRWeekSelector(currentWeek);
+            renderTHRWeek(currentWeek);
+        }
+
+        var thrOpDateInput = document.getElementById('thr-opDate');
+        var thrBtnGenerate = document.getElementById('thr-btnGenerate');
+        var thrBtnCopy = document.getElementById('thr-btnCopy');
+        var thrWeekSelector = document.getElementById('thr-weekSelector');
+
+        function rerenderTHR(){
+            if (thrOpDateGlobal && thrWeekSelector.value !== '') renderTHRWeek(parseInt(thrWeekSelector.value, 10));
+        }
+
+        if (thrOpDateInput){
+            thrOpDateInput.addEventListener('keydown', function(e){ if (e.key === 'Enter') generateTHRProtocol(); });
+        }
+        if (thrBtnGenerate) thrBtnGenerate.addEventListener('click', generateTHRProtocol);
+        if (thrBtnCopy) thrBtnCopy.addEventListener('click', function(){ copyFromTextarea('thr-generatedText'); });
+        if (thrWeekSelector){
+            thrWeekSelector.addEventListener('change', function(){ renderTHRWeek(parseInt(thrWeekSelector.value, 10)); });
+        }
+        ['thr-approach', 'thr-group', 'thr-phaseSel'].forEach(function(id){
+            var el = document.getElementById(id);
+            if (el) el.addEventListener('change', rerenderTHR);
+        });
+    }
+
+    /* ============================================================
        KSS TOOL  (Knee Society Score)
        ============================================================ */
     function initKSSTool(){
@@ -3840,6 +4477,7 @@
         safeRun('ACL tool', initACLTool);
         safeRun('TA tool', initTATool);
         safeRun('Meniscus tool', initMNTool);
+        safeRun('THR tool', initTHRTool);
         safeRun('KSS tool', initKSSTool);
         safeRun('KSFA tool', initKSFATool);
         safeRun('Nomogram tool', initNomoTool);
@@ -4369,9 +5007,11 @@
      (Only ONE copy is needed – it is shared by TFCC and SL.)
      ===================================================================== -->
 
-  <script>
+ <script>
 var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this.parsedData=[];for(var b=[],d=0,e=this.data.length;e>d;d++){var f=this.data.charCodeAt(d);f>65536?(b[0]=240|(1835008&f)>>>18,b[1]=128|(258048&f)>>>12,b[2]=128|(4032&f)>>>6,b[3]=128|63&f):f>2048?(b[0]=224|(61440&f)>>>12,b[1]=128|(4032&f)>>>6,b[2]=128|63&f):f>128?(b[0]=192|(1984&f)>>>6,b[1]=128|63&f):b[0]=f,this.parsedData=this.parsedData.concat(b)}this.parsedData.length!=this.data.length&&(this.parsedData.unshift(191),this.parsedData.unshift(187),this.parsedData.unshift(239))}function b(a,b){this.typeNumber=a,this.errorCorrectLevel=b,this.modules=null,this.moduleCount=0,this.dataCache=null,this.dataList=[]}function i(a,b){if(void 0==a.length)throw new Error(a.length+"/"+b);for(var c=0;c<a.length&&0==a[c];)c++;this.num=new Array(a.length-c+b);for(var d=0;d<a.length-c;d++)this.num[d]=a[d+c]}function j(a,b){this.totalCount=a,this.dataCount=b}function k(){this.buffer=[],this.length=0}function m(){return"undefined"!=typeof CanvasRenderingContext2D}function n(){var a=!1,b=navigator.userAgent;return/android/i.test(b)&&(a=!0,aMat=b.toString().match(/android ([0-9]\.[0-9])/i),aMat&&aMat[1]&&(a=parseFloat(aMat[1]))),a}function r(a,b){for(var c=1,e=s(a),f=0,g=l.length;g>=f;f++){var h=0;switch(b){case d.L:h=l[f][0];break;case d.M:h=l[f][1];break;case d.Q:h=l[f][2];break;case d.H:h=l[f][3]}if(h>=e)break;c++}if(c>l.length)throw new Error("Too long data");return c}function s(a){var b=encodeURI(a).toString().replace(/\%[0-9a-fA-F]{2}/g,"a");return b.length+(b.length!=a?3:0)}a.prototype={getLength:function(){return this.parsedData.length},write:function(a){for(var b=0,c=this.parsedData.length;c>b;b++)a.put(this.parsedData[b],8)}},b.prototype={addData:function(b){var c=new a(b);this.dataList.push(c),this.dataCache=null},isDark:function(a,b){if(0>a||this.moduleCount<=a||0>b||this.moduleCount<=b)throw new Error(a+","+b);return this.modules[a][b]},getModuleCount:function(){return this.moduleCount},make:function(){this.makeImpl(!1,this.getBestMaskPattern())},makeImpl:function(a,c){this.moduleCount=4*this.typeNumber+17,this.modules=new Array(this.moduleCount);for(var d=0;d<this.moduleCount;d++){this.modules[d]=new Array(this.moduleCount);for(var e=0;e<this.moduleCount;e++)this.modules[d][e]=null}this.setupPositionProbePattern(0,0),this.setupPositionProbePattern(this.moduleCount-7,0),this.setupPositionProbePattern(0,this.moduleCount-7),this.setupPositionAdjustPattern(),this.setupTimingPattern(),this.setupTypeInfo(a,c),this.typeNumber>=7&&this.setupTypeNumber(a),null==this.dataCache&&(this.dataCache=b.createData(this.typeNumber,this.errorCorrectLevel,this.dataList)),this.mapData(this.dataCache,c)},setupPositionProbePattern:function(a,b){for(var c=-1;7>=c;c++)if(!(-1>=a+c||this.moduleCount<=a+c))for(var d=-1;7>=d;d++)-1>=b+d||this.moduleCount<=b+d||(this.modules[a+c][b+d]=c>=0&&6>=c&&(0==d||6==d)||d>=0&&6>=d&&(0==c||6==c)||c>=2&&4>=c&&d>=2&&4>=d?!0:!1)},getBestMaskPattern:function(){for(var a=0,b=0,c=0;8>c;c++){this.makeImpl(!0,c);var d=f.getLostPoint(this);(0==c||a>d)&&(a=d,b=c)}return b},createMovieClip:function(a,b,c){var d=a.createEmptyMovieClip(b,c),e=1;this.make();for(var f=0;f<this.modules.length;f++)for(var g=f*e,h=0;h<this.modules[f].length;h++){var i=h*e,j=this.modules[f][h];j&&(d.beginFill(0,100),d.moveTo(i,g),d.lineTo(i+e,g),d.lineTo(i+e,g+e),d.lineTo(i,g+e),d.endFill())}return d},setupTimingPattern:function(){for(var a=8;a<this.moduleCount-8;a++)null==this.modules[a][6]&&(this.modules[a][6]=0==a%2);for(var b=8;b<this.moduleCount-8;b++)null==this.modules[6][b]&&(this.modules[6][b]=0==b%2)},setupPositionAdjustPattern:function(){for(var a=f.getPatternPosition(this.typeNumber),b=0;b<a.length;b++)for(var c=0;c<a.length;c++){var d=a[b],e=a[c];if(null==this.modules[d][e])for(var g=-2;2>=g;g++)for(var h=-2;2>=h;h++)this.modules[d+g][e+h]=-2==g||2==g||-2==h||2==h||0==g&&0==h?!0:!1}},setupTypeNumber:function(a){for(var b=f.getBCHTypeNumber(this.typeNumber),c=0;18>c;c++){var d=!a&&1==(1&b>>c);this.modules[Math.floor(c/3)][c%3+this.moduleCount-8-3]=d}for(var c=0;18>c;c++){var d=!a&&1==(1&b>>c);this.modules[c%3+this.moduleCount-8-3][Math.floor(c/3)]=d}},setupTypeInfo:function(a,b){for(var c=this.errorCorrectLevel<<3|b,d=f.getBCHTypeInfo(c),e=0;15>e;e++){var g=!a&&1==(1&d>>e);6>e?this.modules[e][8]=g:8>e?this.modules[e+1][8]=g:this.modules[this.moduleCount-15+e][8]=g}for(var e=0;15>e;e++){var g=!a&&1==(1&d>>e);8>e?this.modules[8][this.moduleCount-e-1]=g:9>e?this.modules[8][15-e-1+1]=g:this.modules[8][15-e-1]=g}this.modules[this.moduleCount-8][8]=!a},mapData:function(a,b){for(var c=-1,d=this.moduleCount-1,e=7,g=0,h=this.moduleCount-1;h>0;h-=2)for(6==h&&h--;;){for(var i=0;2>i;i++)if(null==this.modules[d][h-i]){var j=!1;g<a.length&&(j=1==(1&a[g]>>>e));var k=f.getMask(b,d,h-i);k&&(j=!j),this.modules[d][h-i]=j,e--,-1==e&&(g++,e=7)}if(d+=c,0>d||this.moduleCount<=d){d-=c,c=-c;break}}}},b.PAD0=236,b.PAD1=17,b.createData=function(a,c,d){for(var e=j.getRSBlocks(a,c),g=new k,h=0;h<d.length;h++){var i=d[h];g.put(i.mode,4),g.put(i.getLength(),f.getLengthInBits(i.mode,a)),i.write(g)}for(var l=0,h=0;h<e.length;h++)l+=e[h].dataCount;if(g.getLengthInBits()>8*l)throw new Error("code length overflow. ("+g.getLengthInBits()+">"+8*l+")");for(g.getLengthInBits()+4<=8*l&&g.put(0,4);0!=g.getLengthInBits()%8;)g.putBit(!1);for(;;){if(g.getLengthInBits()>=8*l)break;if(g.put(b.PAD0,8),g.getLengthInBits()>=8*l)break;g.put(b.PAD1,8)}return b.createBytes(g,e)},b.createBytes=function(a,b){for(var c=0,d=0,e=0,g=new Array(b.length),h=new Array(b.length),j=0;j<b.length;j++){var k=b[j].dataCount,l=b[j].totalCount-k;d=Math.max(d,k),e=Math.max(e,l),g[j]=new Array(k);for(var m=0;m<g[j].length;m++)g[j][m]=255&a.buffer[m+c];c+=k;var n=f.getErrorCorrectPolynomial(l),o=new i(g[j],n.getLength()-1),p=o.mod(n);h[j]=new Array(n.getLength()-1);for(var m=0;m<h[j].length;m++){var q=m+p.getLength()-h[j].length;h[j][m]=q>=0?p.get(q):0}}for(var r=0,m=0;m<b.length;m++)r+=b[m].totalCount;for(var s=new Array(r),t=0,m=0;d>m;m++)for(var j=0;j<b.length;j++)m<g[j].length&&(s[t++]=g[j][m]);for(var m=0;e>m;m++)for(var j=0;j<b.length;j++)m<h[j].length&&(s[t++]=h[j][m]);return s};for(var c={MODE_NUMBER:1,MODE_ALPHA_NUM:2,MODE_8BIT_BYTE:4,MODE_KANJI:8},d={L:1,M:0,Q:3,H:2},e={PATTERN000:0,PATTERN001:1,PATTERN010:2,PATTERN011:3,PATTERN100:4,PATTERN101:5,PATTERN110:6,PATTERN111:7},f={PATTERN_POSITION_TABLE:[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],G15:1335,G18:7973,G15_MASK:21522,getBCHTypeInfo:function(a){for(var b=a<<10;f.getBCHDigit(b)-f.getBCHDigit(f.G15)>=0;)b^=f.G15<<f.getBCHDigit(b)-f.getBCHDigit(f.G15);return(a<<10|b)^f.G15_MASK},getBCHTypeNumber:function(a){for(var b=a<<12;f.getBCHDigit(b)-f.getBCHDigit(f.G18)>=0;)b^=f.G18<<f.getBCHDigit(b)-f.getBCHDigit(f.G18);return a<<12|b},getBCHDigit:function(a){for(var b=0;0!=a;)b++,a>>>=1;return b},getPatternPosition:function(a){return f.PATTERN_POSITION_TABLE[a-1]},getMask:function(a,b,c){switch(a){case e.PATTERN000:return 0==(b+c)%2;case e.PATTERN001:return 0==b%2;case e.PATTERN010:return 0==c%3;case e.PATTERN011:return 0==(b+c)%3;case e.PATTERN100:return 0==(Math.floor(b/2)+Math.floor(c/3))%2;case e.PATTERN101:return 0==b*c%2+b*c%3;case e.PATTERN110:return 0==(b*c%2+b*c%3)%2;case e.PATTERN111:return 0==(b*c%3+(b+c)%2)%2;default:throw new Error("bad maskPattern:"+a)}},getErrorCorrectPolynomial:function(a){for(var b=new i([1],0),c=0;a>c;c++)b=b.multiply(new i([1,g.gexp(c)],0));return b},getLengthInBits:function(a,b){if(b>=1&&10>b)switch(a){case c.MODE_NUMBER:return 10;case c.MODE_ALPHA_NUM:return 9;case c.MODE_8BIT_BYTE:return 8;case c.MODE_KANJI:return 8;default:throw new Error("mode:"+a)}else if(27>b)switch(a){case c.MODE_NUMBER:return 12;case c.MODE_ALPHA_NUM:return 11;case c.MODE_8BIT_BYTE:return 16;case c.MODE_KANJI:return 10;default:throw new Error("mode:"+a)}else{if(!(41>b))throw new Error("type:"+b);switch(a){case c.MODE_NUMBER:return 14;case c.MODE_ALPHA_NUM:return 13;case c.MODE_8BIT_BYTE:return 16;case c.MODE_KANJI:return 12;default:throw new Error("mode:"+a)}}},getLostPoint:function(a){for(var b=a.getModuleCount(),c=0,d=0;b>d;d++)for(var e=0;b>e;e++){for(var f=0,g=a.isDark(d,e),h=-1;1>=h;h++)if(!(0>d+h||d+h>=b))for(var i=-1;1>=i;i++)0>e+i||e+i>=b||(0!=h||0!=i)&&g==a.isDark(d+h,e+i)&&f++;f>5&&(c+=3+f-5)}for(var d=0;b-1>d;d++)for(var e=0;b-1>e;e++){var j=0;a.isDark(d,e)&&j++,a.isDark(d+1,e)&&j++,a.isDark(d,e+1)&&j++,a.isDark(d+1,e+1)&&j++,(0==j||4==j)&&(c+=3)}for(var d=0;b>d;d++)for(var e=0;b-6>e;e++)a.isDark(d,e)&&!a.isDark(d,e+1)&&a.isDark(d,e+2)&&a.isDark(d,e+3)&&a.isDark(d,e+4)&&!a.isDark(d,e+5)&&a.isDark(d,e+6)&&(c+=40);for(var e=0;b>e;e++)for(var d=0;b-6>d;d++)a.isDark(d,e)&&!a.isDark(d+1,e)&&a.isDark(d+2,e)&&a.isDark(d+3,e)&&a.isDark(d+4,e)&&!a.isDark(d+5,e)&&a.isDark(d+6,e)&&(c+=40);for(var k=0,e=0;b>e;e++)for(var d=0;b>d;d++)a.isDark(d,e)&&k++;var l=Math.abs(100*k/b/b-50)/5;return c+=10*l}},g={glog:function(a){if(1>a)throw new Error("glog("+a+")");return g.LOG_TABLE[a]},gexp:function(a){for(;0>a;)a+=255;for(;a>=256;)a-=255;return g.EXP_TABLE[a]},EXP_TABLE:new Array(256),LOG_TABLE:new Array(256)},h=0;8>h;h++)g.EXP_TABLE[h]=1<<h;for(var h=8;256>h;h++)g.EXP_TABLE[h]=g.EXP_TABLE[h-4]^g.EXP_TABLE[h-5]^g.EXP_TABLE[h-6]^g.EXP_TABLE[h-8];for(var h=0;255>h;h++)g.LOG_TABLE[g.EXP_TABLE[h]]=h;i.prototype={get:function(a){return this.num[a]},getLength:function(){return this.num.length},multiply:function(a){for(var b=new Array(this.getLength()+a.getLength()-1),c=0;c<this.getLength();c++)for(var d=0;d<a.getLength();d++)b[c+d]^=g.gexp(g.glog(this.get(c))+g.glog(a.get(d)));return new i(b,0)},mod:function(a){if(this.getLength()-a.getLength()<0)return this;for(var b=g.glog(this.get(0))-g.glog(a.get(0)),c=new Array(this.getLength()),d=0;d<this.getLength();d++)c[d]=this.get(d);for(var d=0;d<a.getLength();d++)c[d]^=g.gexp(g.glog(a.get(d))+b);return new i(c,0).mod(a)}},j.RS_BLOCK_TABLE=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],j.getRSBlocks=function(a,b){var c=j.getRsBlockTable(a,b);if(void 0==c)throw new Error("bad rs block @ typeNumber:"+a+"/errorCorrectLevel:"+b);for(var d=c.length/3,e=[],f=0;d>f;f++)for(var g=c[3*f+0],h=c[3*f+1],i=c[3*f+2],k=0;g>k;k++)e.push(new j(h,i));return e},j.getRsBlockTable=function(a,b){switch(b){case d.L:return j.RS_BLOCK_TABLE[4*(a-1)+0];case d.M:return j.RS_BLOCK_TABLE[4*(a-1)+1];case d.Q:return j.RS_BLOCK_TABLE[4*(a-1)+2];case d.H:return j.RS_BLOCK_TABLE[4*(a-1)+3];default:return void 0}},k.prototype={get:function(a){var b=Math.floor(a/8);return 1==(1&this.buffer[b]>>>7-a%8)},put:function(a,b){for(var c=0;b>c;c++)this.putBit(1==(1&a>>>b-c-1))},getLengthInBits:function(){return this.length},putBit:function(a){var b=Math.floor(this.length/8);this.buffer.length<=b&&this.buffer.push(0),a&&(this.buffer[b]|=128>>>this.length%8),this.length++}};var l=[[17,14,11,7],[32,26,20,14],[53,42,32,24],[78,62,46,34],[106,84,60,44],[134,106,74,58],[154,122,86,64],[192,152,108,84],[230,180,130,98],[271,213,151,119],[321,251,177,137],[367,287,203,155],[425,331,241,177],[458,362,258,194],[520,412,292,220],[586,450,322,250],[644,504,364,280],[718,560,394,310],[792,624,442,338],[858,666,482,382],[929,711,509,403],[1003,779,565,439],[1091,857,611,461],[1171,911,661,511],[1273,997,715,535],[1367,1059,751,593],[1465,1125,805,625],[1528,1190,868,658],[1628,1264,908,698],[1732,1370,982,742],[1840,1452,1030,790],[1952,1538,1112,842],[2068,1628,1168,898],[2188,1722,1228,958],[2303,1809,1283,983],[2431,1911,1351,1051],[2563,1989,1423,1093],[2699,2099,1499,1139],[2809,2213,1579,1219],[2953,2331,1663,1273]],o=function(){var a=function(a,b){this._el=a,this._htOption=b};return a.prototype.draw=function(a){function g(a,b){var c=document.createElementNS("http://www.w3.org/2000/svg",a);for(var d in b)b.hasOwnProperty(d)&&c.setAttribute(d,b[d]);return c}var b=this._htOption,c=this._el,d=a.getModuleCount();Math.floor(b.width/d),Math.floor(b.height/d),this.clear();var h=g("svg",{viewBox:"0 0 "+String(d)+" "+String(d),width:"100%",height:"100%",fill:b.colorLight});h.setAttributeNS("http://www.w3.org/2000/xmlns/","xmlns:xlink","http://www.w3.org/1999/xlink"),c.appendChild(h),h.appendChild(g("rect",{fill:b.colorDark,width:"1",height:"1",id:"template"}));for(var i=0;d>i;i++)for(var j=0;d>j;j++)if(a.isDark(i,j)){var k=g("use",{x:String(i),y:String(j)});k.setAttributeNS("http://www.w3.org/1999/xlink","href","#template"),h.appendChild(k)}},a.prototype.clear=function(){for(;this._el.hasChildNodes();)this._el.removeChild(this._el.lastChild)},a}(),p="svg"===document.documentElement.tagName.toLowerCase(),q=p?o:m()?function(){function a(){this._elImage.src=this._elCanvas.toDataURL("image/png"),this._elImage.style.display="block",this._elCanvas.style.display="none"}function d(a,b){var c=this;if(c._fFail=b,c._fSuccess=a,null===c._bSupportDataURI){var d=document.createElement("img"),e=function(){c._bSupportDataURI=!1,c._fFail&&_fFail.call(c)},f=function(){c._bSupportDataURI=!0,c._fSuccess&&c._fSuccess.call(c)};return d.onabort=e,d.onerror=e,d.onload=f,d.src="data:image/gif;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAHElEQVQI12P4//8/w38GIAXDIBKE0DHxgljNBAAO9TXL0Y4OHwAAAABJRU5ErkJggg==",void 0}c._bSupportDataURI===!0&&c._fSuccess?c._fSuccess.call(c):c._bSupportDataURI===!1&&c._fFail&&c._fFail.call(c)}if(this._android&&this._android<=2.1){var b=1/window.devicePixelRatio,c=CanvasRenderingContext2D.prototype.drawImage;CanvasRenderingContext2D.prototype.drawImage=function(a,d,e,f,g,h,i,j){if("nodeName"in a&&/img/i.test(a.nodeName))for(var l=arguments.length-1;l>=1;l--)arguments[l]=arguments[l]*b;else"undefined"==typeof j&&(arguments[1]*=b,arguments[2]*=b,arguments[3]*=b,arguments[4]*=b);c.apply(this,arguments)}}var e=function(a,b){this._bIsPainted=!1,this._android=n(),this._htOption=b,this._elCanvas=document.createElement("canvas"),this._elCanvas.width=b.width,this._elCanvas.height=b.height,a.appendChild(this._elCanvas),this._el=a,this._oContext=this._elCanvas.getContext("2d"),this._bIsPainted=!1,this._elImage=document.createElement("img"),this._elImage.style.display="none",this._el.appendChild(this._elImage),this._bSupportDataURI=null};return e.prototype.draw=function(a){var b=this._elImage,c=this._oContext,d=this._htOption,e=a.getModuleCount(),f=d.width/e,g=d.height/e,h=Math.round(f),i=Math.round(g);b.style.display="none",this.clear();for(var j=0;e>j;j++)for(var k=0;e>k;k++){var l=a.isDark(j,k),m=k*f,n=j*g;c.strokeStyle=l?d.colorDark:d.colorLight,c.lineWidth=1,c.fillStyle=l?d.colorDark:d.colorLight,c.fillRect(m,n,f,g),c.strokeRect(Math.floor(m)+.5,Math.floor(n)+.5,h,i),c.strokeRect(Math.ceil(m)-.5,Math.ceil(n)-.5,h,i)}this._bIsPainted=!0},e.prototype.makeImage=function(){this._bIsPainted&&d.call(this,a)},e.prototype.isPainted=function(){return this._bIsPainted},e.prototype.clear=function(){this._oContext.clearRect(0,0,this._elCanvas.width,this._elCanvas.height),this._bIsPainted=!1},e.prototype.round=function(a){return a?Math.floor(1e3*a)/1e3:a},e}():function(){var a=function(a,b){this._el=a,this._htOption=b};return a.prototype.draw=function(a){for(var b=this._htOption,c=this._el,d=a.getModuleCount(),e=Math.floor(b.width/d),f=Math.floor(b.height/d),g=['<table style="border:0;border-collapse:collapse;">'],h=0;d>h;h++){g.push("<tr>");for(var i=0;d>i;i++)g.push('<td style="border:0;border-collapse:collapse;padding:0;margin:0;width:'+e+"px;height:"+f+"px;background-color:"+(a.isDark(h,i)?b.colorDark:b.colorLight)+';"></td>');g.push("</tr>")}g.push("</table>"),c.innerHTML=g.join("");var j=c.childNodes[0],k=(b.width-j.offsetWidth)/2,l=(b.height-j.offsetHeight)/2;k>0&&l>0&&(j.style.margin=l+"px "+k+"px")},a.prototype.clear=function(){this._el.innerHTML=""},a}();QRCode=function(a,b){if(this._htOption={width:256,height:256,typeNumber:4,colorDark:"#000000",colorLight:"#ffffff",correctLevel:d.H},"string"==typeof b&&(b={text:b}),b)for(var c in b)this._htOption[c]=b[c];"string"==typeof a&&(a=document.getElementById(a)),this._android=n(),this._el=a,this._oQRCode=null,this._oDrawing=new q(this._el,this._htOption),this._htOption.text&&this.makeCode(this._htOption.text)},QRCode.prototype.makeCode=function(a){this._oQRCode=new b(r(a,this._htOption.correctLevel),this._htOption.correctLevel),this._oQRCode.addData(a),this._oQRCode.make(),this._el.title=a,this._oDrawing.draw(this._oQRCode),this.makeImage()},QRCode.prototype.makeImage=function(){"function"==typeof this._oDrawing.makeImage&&(!this._android||this._android>=3)&&this._oDrawing.makeImage()},QRCode.prototype.clear=function(){this._oDrawing.clear()},QRCode.CorrectLevel=d}();
     </script>
+
+
 
 
 
