@@ -1002,6 +1002,112 @@
     #panel-thr .thr-norms td{border: 1px solid #e5e7eb; padding: 4px 6px; text-align: center;}
     #panel-thr .thr-norms th{background: #fef3c7; color: #78350f;}
 
+    /* ============================================================
+       REVERSE SHOULDER ARTHROPLASTY TAB (EMERALD THEME)
+       ============================================================ */
+    .protocol-tab.active[data-target="panel-rsa"]{color: #047857;
+        border-bottom-color: #10b981;}
+    #panel-rsa .acl-header{background-color: #ecfdf5;
+        border-left-color: #10b981;}
+    #panel-rsa .acl-header h1{color: #064e3b;}
+    #panel-rsa .acl-header p{color: #047857;}
+    #panel-rsa .acl-input:focus,
+    #panel-rsa .tfcc-select:focus{outline: none;
+        border-color: #10b981;
+        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+        background-color: #ffffff;}
+    #panel-rsa .acl-btn{background-color: #047857;}
+    #panel-rsa .acl-btn:hover{background-color: #064e3b;}
+    #panel-rsa .week-selector-bar{background-color: #d1fae5;
+        border-color: #6ee7b7;}
+    #panel-rsa .week-selector-bar label{color: #064e3b;}
+    #panel-rsa .week-start-info strong{color: #064e3b;}
+    #panel-rsa .status-bar{background-color: #ecfdf5;
+        border-color: #a7f3d0;}
+    #panel-rsa .status-title h2{color: #064e3b;}
+    #panel-rsa .status-title p{color: #047857;}
+    #panel-rsa .days-badge{color: #047857;
+        border-color: #6ee7b7;}
+    #panel-rsa .tfcc-phase-pill{background: #047857;}
+    #panel-rsa .ul-phase-start{border-color: #6ee7b7;}
+    #panel-rsa .ul-phase-start strong{color: #064e3b;}
+    #panel-rsa .info-box li.rsa-sub{margin-left: 18px;
+        list-style-type: circle;}
+    #panel-rsa .info-box li.rsa-head{list-style: none;
+        margin-left: -16px;
+        margin-top: 8px;
+        font-weight: 700;}
+    #panel-rsa .info-box li.rsa-head:first-child{margin-top: 0;}
+    .rsa-tag{display: inline-block;
+        font-size: 10px;
+        font-weight: 700;
+        padding: 1px 7px;
+        border-radius: 8px;
+        margin-left: 4px;
+        vertical-align: middle;
+        white-space: nowrap;}
+    .rsa-tag-f{background: #ffedd5; color: #9a3412;}
+    .rsa-tag-d{background: #ccfbf1; color: #115e59;}
+    .rsa-tag-wk{background: #fde68a; color: #78350f;}
+
+    /* ============================================================
+       UCLA SHOULDER SCORE (FUCHSIA) + CONSTANT-MURLEY SCORE (LIME)
+       ============================================================ */
+    .protocol-tab.active[data-target="panel-ucla"]{color: #a21caf;
+        border-bottom-color: #d946ef;}
+    .protocol-tab.active[data-target="panel-cms"]{color: #4d7c0f;
+        border-bottom-color: #84cc16;}
+    #panel-ucla .acl-header{background-color: #fdf4ff; border-left-color: #d946ef;}
+    #panel-ucla .acl-header h1{color: #701a75;}
+    #panel-ucla .acl-header p{color: #a21caf;}
+    #panel-ucla .status-bar{background-color: #fdf4ff; border-color: #f5d0fe; padding: 18px 20px;}
+    #panel-ucla .status-title h2{color: #701a75;}
+    #panel-ucla .status-title p{color: #a21caf; font-size: 13px; font-weight: 500;}
+    #panel-ucla .kss-total-val{color: #701a75;}
+    #panel-ucla .kss-nb{background: #d946ef;}
+    #panel-cms .acl-header{background-color: #f7fee7; border-left-color: #84cc16;}
+    #panel-cms .acl-header h1{color: #365314;}
+    #panel-cms .acl-header p{color: #4d7c0f;}
+    #panel-cms .status-bar{background-color: #f7fee7; border-color: #d9f99d; padding: 18px 20px;}
+    #panel-cms .status-title h2{color: #365314;}
+    #panel-cms .status-title p{color: #4d7c0f; font-size: 13px; font-weight: 500;}
+    #panel-cms .kss-total-val{color: #365314;}
+    #panel-cms .kss-nb{background: #65a30d;}
+    .om-interp{display: none;
+        margin-bottom: 14px;
+        padding: 12px 14px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        text-align: center;}
+    .om-interp.excellent{background: #f0fdf4; color: #15803d; border: 1.5px solid #bbf7d0;}
+    .om-interp.good{background: #eff6ff; color: #1d4ed8; border: 1.5px solid #bfdbfe;}
+    .om-interp.fair{background: #fffbeb; color: #b45309; border: 1.5px solid #fde68a;}
+    .om-interp.poor{background: #fef2f2; color: #b91c1c; border: 1.5px solid #fecaca;}
+    .om-interp.info{background: #f7fee7; color: #3f6212; border: 1.5px solid #d9f99d;}
+    .cms-pts{display: inline-block;
+        margin-left: 8px;
+        font-size: 12px;
+        font-weight: 700;
+        color: #4d7c0f;
+        background: #ecfccb;
+        padding: 2px 10px;
+        border-radius: 999px;}
+    .cms-pts:empty{display: none;}
+    .cms-pts.bad{color: #b91c1c; background: #fef2f2;}
+    .cms-help{font-size: 12px; color: #6b7280; margin-top: 8px;}
+    .cms-attempts{display: flex; gap: 8px; flex-wrap: wrap; align-items: center;}
+    .cms-attempts .kss-ninput{width: 90px;}
+    .cms-attempts .tfcc-select{padding: 9px 12px;}
+    .kss-opt-item.cms-multi .kss-opt-dot{border-radius: 4px;}
+    .kss-opt-item.cms-multi.sel .kss-opt-dot::after{border-radius: 2px;}
+    .cms-norms{margin: 4px 0 14px 0; font-size: 13px;}
+    .cms-norms summary{cursor: pointer; font-weight: 600; color: #365314;}
+    .cms-norms table{border-collapse: collapse; width: 100%; background: #ffffff; margin-top: 8px;}
+    .cms-norms th,
+    .cms-norms td{border: 1px solid #e5e7eb; padding: 4px 6px; text-align: center;}
+    .cms-norms th{background: #ecfccb; color: #365314;}
+    
     /* ===== UPPER LIMB PRINT SHEET (QR + phase + until date, Traditional Chinese) ===== */
     @media screen{#ulPrintSheet{display: none !important;}}
     @media print{
@@ -1321,7 +1427,7 @@
             <span class="region-bar-label">Body Region</span>
             <button type="button" class="region-btn" data-region="ul">
                 💪 Upper Limb
-                <small>TFCC · SL · Rotator Cuff</small>
+                <small>TFCC · SL · Rotator Cuff · RSA</small>
             </button>
             <button type="button" class="region-btn active" data-region="ll">
                 🦵 Lower Limb
@@ -1329,7 +1435,7 @@
             </button>
             <button type="button" class="region-btn" data-region="om">
                 📊 Outcome Measures
-                <small>KSS · KSFA · Nomogram</small>
+                <small>KSS · KSFA · Nomogram · UCLA · CMS</small>
             </button>
         </div>
 
@@ -1338,6 +1444,7 @@
             <button type="button" class="protocol-tab active" data-target="panel-tfcc">TFCC (Conservative)</button>
             <button type="button" class="protocol-tab" data-target="panel-sl">SL Ligament (Conservative)</button>
             <button type="button" class="protocol-tab" data-target="panel-rc">Standard Rotator Cuff Repair</button>
+            <button type="button" class="protocol-tab" data-target="panel-rsa">Reverse Shoulder Arthroplasty</button>
         </div>
 
         <!-- LOWER LIMB TABS -->
@@ -1353,6 +1460,8 @@
             <button type="button" class="protocol-tab active" data-target="panel-kss">KSS (Knee Society Score)</button>
             <button type="button" class="protocol-tab" data-target="panel-ksfa">KSFA (Function)</button>
             <button type="button" class="protocol-tab" data-target="panel-nomo">Clinical Nomogram</button>
+            <button type="button" class="protocol-tab" data-target="panel-ucla">UCLA Shoulder Score</button>
+            <button type="button" class="protocol-tab" data-target="panel-cms">Constant-Murley Score</button>
         </div>
 
         <!-- ===================== ACL PANEL (LL) ===================== -->
@@ -2361,7 +2470,363 @@
                 <p>Please enter an operation date (dd/mm/yyyy) and click Enter to begin.</p>
             </div>
         </div>
+        <!-- ===================== REVERSE SHOULDER ARTHROPLASTY PANEL (UL) ===================== -->
+        <div id="panel-rsa" class="protocol-panel">
+            <div class="acl-header">
+                <h1>PWH Physio Reverse Shoulder Arthroplasty (RSA) Rehab Protocol</h1>
+                <p>Select the protocol and enter the operation date to generate goals, interventions, precautions and criteria for any post-op week.</p>
+            </div>
 
+            <div class="tfcc-reminder">
+                <div class="tfcc-reminder-title">&#9888;&#65039; Reminder &ndash; Classification by operative diagnosis</div>
+                <ul>
+                    <li><strong>Protected Rehabilitation Protocol:</strong> fracture cases</li>
+                    <li><strong>Standard Rehabilitation Protocol:</strong> degenerative cases</li>
+                    <li>For all patients who received RSA in PWH (referred by doctor). Rehabilitation terminates upon 5 months post-op; might be extended up to 1 year if required for physically active individuals.</li>
+                </ul>
+            </div>
+
+            <div id="rsa-loadError" class="tfcc-load-error">
+                Loading tool&hellip; If this message does not disappear, the RSA script has not run. Please check that the full code was pasted.
+            </div>
+
+            <div class="acl-input-section">
+                <div class="tfcc-row">
+                    <div class="tfcc-field">
+                        <label class="acl-label" for="rsa-opDate">Operation Date (dd/mm/yyyy)</label>
+                        <input type="text" id="rsa-opDate" placeholder="dd/mm/yyyy" maxlength="10" class="acl-input" inputmode="numeric" autocomplete="off">
+                    </div>
+                    <div class="tfcc-field">
+                        <label class="acl-label" for="rsa-protocol">Protocol</label>
+                        <select id="rsa-protocol" class="tfcc-select">
+                            <option value="">-- Select protocol --</option>
+                            <option value="fracture">Protected protocol (fracture cases)</option>
+                            <option value="degenerative">Standard protocol (degenerative cases)</option>
+                        </select>
+                    </div>
+                    <div class="tfcc-field">
+                        <label class="acl-label" for="rsa-phaseSel">Phase</label>
+                        <select id="rsa-phaseSel" class="tfcc-select">
+                            <option value="auto">Auto (by timeline)</option>
+                            <option value="1">Phase 1 &ndash; Protection and healing</option>
+                            <option value="2">Phase 2 &ndash; Progressive motion recovery</option>
+                            <option value="3">Phase 3 &ndash; Progressive strengthening &amp; endurance</option>
+                            <option value="4">Phase 4 &ndash; Home exercise program</option>
+                        </select>
+                    </div>
+                    <button type="button" id="rsa-btnGenerate" class="acl-btn">Enter</button>
+                </div>
+                <p class="acl-helper-text">Format: Day/Month/Year (e.g., 25/01/2026). Timeline &ndash; Fracture: P1 Wk 0&ndash;4, P2 Wk 5&ndash;11, P3 Wk 12&ndash;19, P4 Wk 20+. Degenerative: P1 Wk 0&ndash;2, P2 Wk 3&ndash;11, P3 Wk 12&ndash;19, P4 Wk 20+. Progression is criteria-based &ndash; select a phase manually to hold the patient in an earlier phase.</p>
+                <p id="rsa-dateError" class="acl-error">Invalid date format.</p>
+            </div>
+
+            <div id="rsa-outputContainer" class="acl-output">
+                <div class="week-selector-bar">
+                    <label for="rsa-weekSelector">View programme for:</label>
+                    <select id="rsa-weekSelector"></select>
+                    <span class="week-start-info">
+                        First day of this week: <strong id="rsa-weekStartDate">--</strong>
+                    </span>
+                </div>
+
+                <div class="status-bar">
+                    <div class="status-title">
+                        <h2 id="rsa-weekHeader">Post-Operation Week</h2>
+                        <p id="rsa-dayRange">Day range</p>
+                        <span class="tfcc-phase-pill" id="rsa-phasePill">Phase</span>
+                        <span class="ul-phase-start">First day of this phase: <strong id="rsa-phaseStartDate">--</strong></span>
+                    </div>
+                    <div class="days-badge">
+                        <span id="rsa-daysPastBadge">0 Days Post-Op</span>
+                    </div>
+                </div>
+
+                <div class="tfcc-notes" id="rsa-notes"><ul id="rsa-notesList"></ul></div>
+
+                <div class="info-grid">
+                    <div>
+                        <div id="rsa-goalBox" class="info-box box-green">
+                            <h3>Goals</h3>
+                            <ul id="rsa-goalList"></ul>
+                        </div>
+                        <div id="rsa-precautionBox" class="info-box box-red">
+                            <h3>Precautions</h3>
+                            <ul id="rsa-precautionList"></ul>
+                        </div>
+                        <div id="rsa-criteriaBox" class="info-box box-amber">
+                            <h3>Criteria to Progress</h3>
+                            <ul id="rsa-criteriaList"></ul>
+                        </div>
+                        <div id="rsa-termBox" class="info-box box-purple">
+                            <h3>Termination Assessment</h3>
+                            <p style="font-size:12px; color:#666; margin-bottom:5px;">Calculators available under Outcome Measures &rarr; UCLA / Constant-Murley.</p>
+                            <ul id="rsa-termList"></ul>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="info-box box-indigo">
+                            <h3>Interventions</h3>
+                            <ul id="rsa-interventionList"></ul>
+                        </div>
+                        <div>
+                            <div class="copy-header">
+                                <span class="copy-label">Generated Treatment Record Text</span>
+                                <button type="button" id="rsa-btnCopy" class="btn-copy-small">Copy to Clipboard</button>
+                            </div>
+                            <textarea id="rsa-generatedText" class="generated-text" readonly></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="rsa-emptyState" class="empty-state">
+                <p>Please select the protocol, enter an operation date (dd/mm/yyyy) and click Enter to begin.</p>
+            </div>
+        </div>
+
+        <!-- ===================== UCLA SHOULDER SCORE PANEL (OUTCOME MEASURES) ===================== -->
+        <div id="panel-ucla" class="protocol-panel">
+            <div class="acl-header">
+                <h1>UCLA Shoulder Rating Scale</h1>
+                <p>Tap to score each domain &mdash; total auto-calculates out of 35 (34&ndash;35 Excellent &middot; 28&ndash;33 Good &middot; 21&ndash;27 Fair &middot; &le;20 Poor).</p>
+            </div>
+
+            <div class="acl-output visible" style="display:block; padding: 24px;">
+                <div class="status-bar">
+                    <div class="status-title">
+                        <h2>UCLA Total</h2>
+                        <p id="ucla-bd">Complete all items</p>
+                    </div>
+                    <div class="kss-total-display">
+                        <span class="kss-total-val" id="ucla-totalVal">--</span>
+                        <span class="kss-total-max">/ 35</span>
+                    </div>
+                </div>
+
+                <div class="om-interp" id="ucla-interp"></div>
+
+                <div class="kss-section-card">
+                    <div class="kss-card-header">
+                        <div class="kss-card-title"><span class="kss-nb">1</span>Pain</div>
+                        <span class="kss-sp mt" id="ucla-s1">--</span>
+                    </div>
+                    <div class="kss-opt-list" id="ucla-pain"></div>
+                </div>
+
+                <div class="kss-section-card">
+                    <div class="kss-card-header">
+                        <div class="kss-card-title"><span class="kss-nb">2</span>Function</div>
+                        <span class="kss-sp mt" id="ucla-s2">--</span>
+                    </div>
+                    <div class="kss-opt-list" id="ucla-func"></div>
+                </div>
+
+                <div class="kss-section-card">
+                    <div class="kss-card-header">
+                        <div class="kss-card-title"><span class="kss-nb">3</span>Active Forward Flexion</div>
+                        <span class="kss-sp mt" id="ucla-s3">--</span>
+                    </div>
+                    <div class="kss-opt-list" id="ucla-flex"></div>
+                </div>
+
+                <div class="kss-section-card">
+                    <div class="kss-card-header">
+                        <div class="kss-card-title"><span class="kss-nb">4</span>Strength of Forward Flexion</div>
+                        <span class="kss-sp mt" id="ucla-s4">--</span>
+                    </div>
+                    <div class="kss-opt-list" id="ucla-str"></div>
+                </div>
+
+                <div class="kss-section-card">
+                    <div class="kss-card-header">
+                        <div class="kss-card-title"><span class="kss-nb">5</span>Satisfaction of the Patient</div>
+                        <span class="kss-sp mt" id="ucla-s5">--</span>
+                    </div>
+                    <div class="kss-opt-list" id="ucla-sat"></div>
+                </div>
+
+                <div style="margin-top:18px;">
+                    <div class="copy-header">
+                        <span class="copy-label">📋 UCLA Notes</span>
+                        <button type="button" id="ucla-btnCopy" class="btn-copy-small">Copy to Clipboard</button>
+                    </div>
+                    <textarea id="ucla-generatedText" class="generated-text" readonly placeholder="Notes will appear here once all items are completed..."></textarea>
+                </div>
+
+                <button class="kss-reset-btn" id="ucla-resetBtn" type="button">🔄 Reset UCLA</button>
+            </div>
+        </div>
+
+        <!-- ===================== CONSTANT-MURLEY SCORE PANEL (OUTCOME MEASURES) ===================== -->
+        <div id="panel-cms" class="protocol-panel">
+            <div class="acl-header">
+                <h1>Constant-Murley Shoulder Score (CMS)</h1>
+                <p>Pain 15 + ADL 20 + Movement 40 + Strength 25 &mdash; total auto-calculates out of 100.</p>
+            </div>
+
+            <div class="acl-output visible" style="display:block; padding: 24px;">
+                <div class="status-bar">
+                    <div class="status-title">
+                        <h2>Constant-Murley Total</h2>
+                        <p id="cms-bd">Complete all items</p>
+                    </div>
+                    <div class="kss-total-display">
+                        <span class="kss-total-val" id="cms-totalVal">--</span>
+                        <span class="kss-total-max">/ 100</span>
+                    </div>
+                </div>
+
+                <div class="om-interp info" id="cms-ref"></div>
+
+                <!-- Patient details -->
+                <div class="kss-section-card">
+                    <div class="kss-card-header">
+                        <div class="kss-card-title"><span class="kss-nb">i</span>Patient Details</div>
+                    </div>
+                    <div class="kss-sub-title">Dominant hand</div>
+                    <div class="kss-align-row" id="cms-dom">
+                        <button type="button" class="kss-align-btn" data-val="R">Right</button>
+                        <button type="button" class="kss-align-btn" data-val="L">Left</button>
+                    </div>
+                    <div class="kss-sub-title">Affected arm</div>
+                    <div class="kss-align-row" id="cms-aff">
+                        <button type="button" class="kss-align-btn" data-val="R">Right</button>
+                        <button type="button" class="kss-align-btn" data-val="L">Left</button>
+                        <button type="button" class="kss-align-btn" data-val="Both">Both</button>
+                    </div>
+                    <div class="kss-sub-title">Age / sex (optional &ndash; shows reference values)</div>
+                    <div class="tfcc-row">
+                        <div class="tfcc-field">
+                            <select id="cms-age" class="tfcc-select"><option value="">-- Age group --</option></select>
+                        </div>
+                        <div class="tfcc-field">
+                            <select id="cms-sex" class="tfcc-select">
+                                <option value="">-- Sex --</option>
+                                <option value="M">Male</option>
+                                <option value="F">Female</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- A. Pain -->
+                <div class="kss-section-card">
+                    <div class="kss-card-header">
+                        <div class="kss-card-title"><span class="kss-nb">A</span>Pain (max 15)</div>
+                        <span class="kss-sp mt" id="cms-sA">--</span>
+                    </div>
+                    <div class="kss-label">Highest pain in ordinary activities in the last 24 hours &ndash; measured distance (cm) from &ldquo;No pain&rdquo; to the patient&rsquo;s mark</div>
+                    <div class="kss-input-row">
+                        <input type="number" class="kss-ninput" id="cms-painIn" placeholder="0" min="0" max="15" step="0.1">
+                        <span class="kss-unit">cm &nbsp;(score = 15 &minus; X, rounded)</span>
+                        <span class="cms-pts" id="cms-p-pain"></span>
+                    </div>
+                </div>
+
+                <!-- B. ADL -->
+                <div class="kss-section-card">
+                    <div class="kss-card-header">
+                        <div class="kss-card-title"><span class="kss-nb">B</span>Activities of Daily Living (max 20)</div>
+                        <span class="kss-sp mt" id="cms-sB">--</span>
+                    </div>
+                    <div class="kss-sub-title">1. Is your sleep disturbed by your shoulder?</div>
+                    <div class="kss-opt-list" id="cms-sleep"></div>
+
+                    <div class="kss-sub-title">2. Normal daily work &ndash; distance (cm) from &ldquo;All&rdquo; to the mark</div>
+                    <div class="kss-input-row">
+                        <input type="number" class="kss-ninput" id="cms-workIn" placeholder="0" min="0" max="15" step="0.1">
+                        <span class="kss-unit">cm</span>
+                        <span class="cms-pts" id="cms-p-work"></span>
+                    </div>
+
+                    <div class="kss-sub-title">3. Normal recreational activity &ndash; distance (cm) from &ldquo;All&rdquo; to the mark</div>
+                    <div class="kss-input-row">
+                        <input type="number" class="kss-ninput" id="cms-recIn" placeholder="0" min="0" max="15" step="0.1">
+                        <span class="kss-unit">cm</span>
+                        <span class="cms-pts" id="cms-p-rec"></span>
+                    </div>
+                    <div class="cms-help">0&ndash;3 cm = 4 &middot; &gt;3&ndash;6 cm = 3 &middot; &gt;6&ndash;9 cm = 2 &middot; &gt;9&ndash;12 cm = 1 &middot; &gt;12&ndash;15 cm = 0</div>
+
+                    <div class="kss-sub-title">4. To which level can you use your hand comfortably? (most advanced)</div>
+                    <div class="kss-opt-list" id="cms-hand"></div>
+                </div>
+
+                <!-- C. Movement -->
+                <div class="kss-section-card">
+                    <div class="kss-card-header">
+                        <div class="kss-card-title"><span class="kss-nb">C</span>Movement (max 40)</div>
+                        <span class="kss-sp mt" id="cms-sC">--</span>
+                    </div>
+                    <div class="kss-label">Active and pain-free movement only (e.g. lifted to 140&deg; with pain and 110&deg; without pain &rarr; record 110&deg;). Standing, feet pointing forwards, shoulder-width apart.</div>
+
+                    <div class="kss-sub-title">1. Forward elevation (long-arm goniometer, affected arm only)</div>
+                    <div class="kss-input-row">
+                        <input type="number" class="kss-ninput" id="cms-flexIn" placeholder="0" min="0" max="180">
+                        <span class="kss-unit">degrees</span>
+                        <span class="cms-pts" id="cms-p-flex"></span>
+                    </div>
+
+                    <div class="kss-sub-title">2. Lateral elevation (long-arm goniometer, affected arm only)</div>
+                    <div class="kss-input-row">
+                        <input type="number" class="kss-ninput" id="cms-abdIn" placeholder="0" min="0" max="180">
+                        <span class="kss-unit">degrees</span>
+                        <span class="cms-pts" id="cms-p-abd"></span>
+                    </div>
+                    <div class="cms-help">0&ndash;30&deg; = 0 &middot; 31&ndash;60&deg; = 2 &middot; 61&ndash;90&deg; = 4 &middot; 91&ndash;120&deg; = 6 &middot; 121&ndash;150&deg; = 8 &middot; &gt;150&deg; = 10</div>
+
+                    <div class="kss-sub-title">3. External rotation &ndash; tick all achieved painlessly (both arms, record affected side) <span class="cms-pts" id="cms-p-er"></span></div>
+                    <div class="kss-opt-list" id="cms-er"></div>
+
+                    <div class="kss-sub-title">4. Internal rotation &ndash; thumb to landmark, affected arm (most advanced)</div>
+                    <div class="kss-opt-list" id="cms-ir"></div>
+                </div>
+
+                <!-- D. Strength -->
+                <div class="kss-section-card">
+                    <div class="kss-card-header">
+                        <div class="kss-card-title"><span class="kss-nb">D</span>Strength (max 25)</div>
+                        <span class="kss-sp mt" id="cms-sD">--</span>
+                    </div>
+                    <div class="kss-label">Enter up to 3 attempts &ndash; highest is used. Points = force in pounds (max 25); kg &times; 2.2.</div>
+                    <div class="cms-attempts">
+                        <input type="number" class="kss-ninput" id="cms-str1" placeholder="1st" min="0" step="0.1">
+                        <input type="number" class="kss-ninput" id="cms-str2" placeholder="2nd" min="0" step="0.1">
+                        <input type="number" class="kss-ninput" id="cms-str3" placeholder="3rd" min="0" step="0.1">
+                        <select id="cms-strUnit" class="tfcc-select">
+                            <option value="kg">kg</option>
+                            <option value="lb">lb</option>
+                        </select>
+                        <span class="cms-pts" id="cms-p-str"></span>
+                    </div>
+                </div>
+
+                <details class="cms-norms">
+                    <summary>Show reference values for the relative Constant scores (age / sex)</summary>
+                    <table>
+                        <tr><th rowspan="2">Age</th><th colspan="2">Male</th><th colspan="2">Female</th></tr>
+                        <tr><th>Strength</th><th>Constant score</th><th>Strength</th><th>Constant score</th></tr>
+                        <tr><td>21&ndash;30</td><td>24</td><td>98 &plusmn; 4.2</td><td>23</td><td>97 &plusmn; 4.7</td></tr>
+                        <tr><td>31&ndash;40</td><td>22</td><td>93 &plusmn; 3.4</td><td>20</td><td>90 &plusmn; 4.1</td></tr>
+                        <tr><td>41&ndash;50</td><td>19</td><td>92 &plusmn; 3.6</td><td>14</td><td>80 &plusmn; 3.8</td></tr>
+                        <tr><td>51&ndash;60</td><td>15</td><td>90 &plusmn; 3.1</td><td>10</td><td>73 &plusmn; 2.8</td></tr>
+                        <tr><td>61&ndash;70</td><td>12</td><td>83 &plusmn; 4.2</td><td>9</td><td>70 &plusmn; 4.0</td></tr>
+                        <tr><td>71&ndash;80</td><td>11</td><td>75 &plusmn; 3.6</td><td>6</td><td>69 &plusmn; 3.9</td></tr>
+                        <tr><td>81&ndash;90</td><td>/</td><td>66 &plusmn; 3.1</td><td>/</td><td>64 &plusmn; 2.9</td></tr>
+                        <tr><td>91&ndash;100</td><td>/</td><td>56 &plusmn; 4.3</td><td>/</td><td>52 &plusmn; 5.1</td></tr>
+                    </table>
+                </details>
+
+                <div style="margin-top:18px;">
+                    <div class="copy-header">
+                        <span class="copy-label">📋 Constant-Murley Notes</span>
+                        <button type="button" id="cms-btnCopy" class="btn-copy-small">Copy to Clipboard</button>
+                    </div>
+                    <textarea id="cms-generatedText" class="generated-text" readonly placeholder="Notes will appear here once all items are completed..."></textarea>
+                </div>
+
+                <button class="kss-reset-btn" id="cms-resetBtn" type="button">🔄 Reset Constant-Murley</button>
+            </div>
+        </div>
     </div>
 
     <div id="aclToast" class="acl-toast"></div>
@@ -4997,6 +5462,756 @@
 })();
 </script>
 
+    <!-- ===================== RSA + UCLA + CONSTANT-MURLEY SCRIPT (standalone) ===================== -->
+<script data-skip-moving="true">
+(function(){
+    /* ============================================================
+       SHARED HELPERS
+       ============================================================ */
+    function $(id){ return document.getElementById(id); }
+    function each(list, fn){ Array.prototype.forEach.call(list, fn); }
+    function esc(s){
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function pad2(n){ n = String(n); return n.length < 2 ? '0' + n : n; }
+    function fmtDate(d){ return pad2(d.getDate()) + '/' + pad2(d.getMonth() + 1) + '/' + d.getFullYear(); }
+    function addDays(base, n){ var d = new Date(base.getTime()); d.setDate(d.getDate() + n); return d; }
+    function todayMid(){ var t = new Date(); t.setHours(0, 0, 0, 0); return t; }
+    function monthsBetween(a, b){
+        var m = (b.getFullYear() - a.getFullYear()) * 12 + (b.getMonth() - a.getMonth());
+        if (b.getDate() < a.getDate()) m -= 1;
+        return m < 0 ? 0 : m;
+    }
+    function toast(msg){
+        var t = $('aclToast');
+        if (!t) return;
+        t.textContent = msg;
+        t.classList.add('show');
+        setTimeout(function(){ t.classList.remove('show'); }, 2500);
+    }
+    function copyText(text){
+        function fallback(){
+            var ta = document.createElement('textarea');
+            ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select();
+            try { toast(document.execCommand('copy') ? 'Copied to clipboard!' : 'Could not copy. Please copy manually.'); }
+            catch (e){ toast('Could not copy. Please copy manually.'); }
+            document.body.removeChild(ta);
+        }
+        if (navigator.clipboard && window.isSecureContext){
+            navigator.clipboard.writeText(text).then(function(){ toast('Copied to clipboard!'); }).catch(fallback);
+        } else { fallback(); }
+    }
+    function badge(id, val){
+        var el = $(id);
+        if (!el) return;
+        if (val === null || val === undefined){ el.textContent = '--'; el.className = 'kss-sp mt'; }
+        else { el.textContent = val; el.className = 'kss-sp pos'; }
+    }
+    function mkOpt(label, ptsText){
+        var d = document.createElement('div');
+        d.className = 'kss-opt-item';
+        d.innerHTML = '<div class="kss-opt-left"><span class="kss-opt-dot"></span><span></span></div><span class="kss-opt-pts"></span>';
+        d.querySelector('.kss-opt-left span:last-child').textContent = label;
+        d.querySelector('.kss-opt-pts').textContent = ptsText;
+        return d;
+    }
+    function buildSingle(id, opts, onPick){
+        var c = $(id);
+        opts.forEach(function(o){
+            var d = mkOpt(o.l, '+' + o.s);
+            d.addEventListener('click', function(){
+                each(c.querySelectorAll('.kss-opt-item'), function(x){ x.classList.remove('sel'); });
+                d.classList.add('sel');
+                onPick(o);
+            });
+            c.appendChild(d);
+        });
+    }
+
+    /* ============================================================
+       REVERSE SHOULDER ARTHROPLASTY TOOL  (PWH-PT-PC-PT-034-v01)
+       Items: plain string = both protocols, always shown
+              { t, p:'F'|'D', from, to, wk } = protocol-specific and/or week-limited
+              "text:" = heading, "> text" = sub-point
+       ============================================================ */
+    function initRSA(){
+        var panel = $('panel-rsa');
+        if (!panel) return;
+        if (panel.getAttribute('data-rsa-init') === '1') return;
+        panel.setAttribute('data-rsa-init', '1');
+
+        var MAX_WEEK = 52;
+        var PROTO_NAME = { fracture: 'Protected protocol (fracture cases)', degenerative: 'Standard protocol (degenerative cases)' };
+        var PHASE_START = { fracture: { 1: 0, 2: 5, 3: 12, 4: 20 }, degenerative: { 1: 0, 2: 3, 3: 12, 4: 20 } };
+        var PHASE_TITLE = { 1: 'Protection and healing', 2: 'Progressive motion recovery', 3: 'Progressive strengthening & endurance training', 4: 'Home exercise program' };
+
+        var DISLOC = [
+            "No shoulder motion behind back (NO combined shoulder adduction, internal rotation and extension)",
+            "No glenohumeral (GH) extension beyond neutral"
+        ];
+
+        var PHASES = {
+            1: {
+                goals: [
+                    "Minimize stiffness in the glenohumeral joint with staged passive motion goals",
+                    "Facilitate a stable scapular base",
+                    "Minimize postoperative pain and swelling",
+                    "Facilitate distal upper limb circulation or prevent oedema swelling distally"
+                ],
+                precautions: ["Shoulder dislocation precautions (implement for 12 weeks post-op unless surgeon advises otherwise):"].concat(DISLOC, [
+                    "General precautions:",
+                    "Avoid sleeping on the operated side",
+                    "No active shoulder motion",
+                    "Avoid lifting / supporting of body weight by hands",
+                    "ADL: avoid clothes donning with the affected limb",
+                    "Avoid clothing with small buttons, hooks or zips; ladies may prefer to wear a front fastening bra",
+                    "Place a small pillow / towel roll under the elbow while lying on back to avoid shoulder hyperextension"
+                ]),
+                interventions: [
+                    "Shoulder:",
+                    "Cryotherapy + electrotherapy",
+                    { t: "Keep shoulder immobilizer at all times until week 5 (then wean off from week 5\u20136)", p: 'F' },
+                    { t: "Keep shoulder immobilizer at all times unless for pendulum exercise (until week 3)", p: 'D' },
+                    { t: "Pendulum exercise", p: 'F', from: 3, wk: 'from Wk 3' },
+                    { t: "Pendulum exercise (since post-op)", p: 'D' },
+                    "Active scapula mobilization (protraction, retraction, elevation and depression) in side lying / seated / upright position",
+                    { t: "Isometric contraction of periscapular muscles", p: 'D' },
+                    "Other joints and muscles:",
+                    "Active elbow, wrist and finger exercise",
+                    "Maintain neutral scapular alignment",
+                    "Active neck stretching exercise"
+                ],
+                criteria: [],
+                termination: []
+            },
+            2: {
+                goals: [
+                    "Control pain and inflammation",
+                    "Allow continued healing of soft tissue / do not overstress healing tissue",
+                    "Gradually restore AROM and PROM",
+                    "Initiate deltoid activation (avoid shoulder extension when activating posterior deltoid)",
+                    "Initiate periscapular muscle activation",
+                    "Re-establish dynamic shoulder and scapular stability"
+                ],
+                precautions: ["Continue shoulder dislocation precautions (12 weeks post-op unless surgeon advises otherwise):"].concat(DISLOC, [
+                    "General precautions:",
+                    "In the presence of poor shoulder mechanics, avoid repetitive shoulder AROM exercises / activity",
+                    "Restrict lifting of objects to no heavier than a coffee cup",
+                    "No supporting of body weight by involved upper extremity"
+                ]),
+                interventions: [
+                    { t: "Wean off shoulder immobilizer", p: 'F', from: 5, to: 6, wk: 'Wk 5\u20136' },
+                    "Range of motion / Mobility:",
+                    { t: "Active-assisted and active shoulder ROM exercise in all directions (started in week 5)", p: 'F' },
+                    { t: "Active-assisted and active shoulder ROM exercise in all directions as tolerated (started in week 3)", p: 'D' },
+                    "> AAROM: active-assisted shoulder flexion, shoulder flexion with cane, cane external rotation stretch, washcloth press, seated shoulder elevation with cane",
+                    "> AROM: supine flexion, salutes, supine punch",
+                    { t: "Passive shoulder ROM exercise in all directions as tolerated", from: 6, wk: 'from Wk 6' },
+                    "In prone with shoulder extended not beyond hip, allow scapular retraction and depression, then slowly progress to shoulder extension in 90\u00B0 horizontal abduction",
+                    "Gentle scapulothoracic joint mobilizations",
+                    "Initiation of gentle strengthening:",
+                    "Periscapular: scapula retraction, standing scapular setting, supported scapular setting, low row, inferior glide",
+                    "Deltoid: isometrics in the scapular plane",
+                    "Other joints and muscles:",
+                    "Active elbow flexion and extension",
+                    "Active wrist pronation and supination"
+                ],
+                criteria: [
+                    "Criteria to progress to Phase 3:",
+                    "Full pain-free A/PROM",
+                    "> Elevation \u2264 140\u00B0",
+                    "> ER \u2264 30\u00B0 in neutral",
+                    "> IR \u2264 50\u00B0 in scapular plane or back pocket",
+                    "> PROM and AROM expectations are individualized",
+                    "Good scapular rhythm during shoulder movement"
+                ],
+                termination: []
+            },
+            3: {
+                goals: [
+                    "Restore full shoulder range and strength",
+                    "Achieve full shoulder internal and external rotation when the shoulder is abducted to 90\u00B0",
+                    "Return to gradual functional activities",
+                    "Progress cuff and scapular strengthening slowly to provide glenohumeral joint support",
+                    "Advance proprioceptive and dynamic neuromuscular control exercise"
+                ],
+                precautions: [
+                    "Avoid overhead lifting, such as military press or skull crushers"
+                ],
+                interventions: [
+                    "Strengthening:",
+                    "Begin shoulder strengthening as tolerated in all directions",
+                    "> Begin AROM supine forward flexion and elevation in the plane of the scapula with light weights (1\u20133 lbs or 0.5\u20131.4 kg) at varying degrees of trunk elevation as appropriate (i.e. supine lawn chair progression to sitting / standing)",
+                    "> Progress to gentle glenohumeral IR and ER isotonic strengthening exercises in side-lying with light weight (1\u20133 lbs or 0.5\u20131.4 kg) and/or light resistance bands or sport cords",
+                    "> Progress to gentle resisted flexion, elevation in standing as appropriate",
+                    "Periscapular: begin with resistance band shoulder extension, resistance band seated rows, rowing, robbery, lawnmowers, tripod, bird-dog",
+                    "> Progress to push-up plus on knees, \u201CW\u201D exercise, resistance band Ws, prone shoulder extension Is, dynamic hug, resistance band dynamic hug, resistance band forward punch, forward punch, T and Y, \u201CT\u201D exercise",
+                    "Deltoid: gradually add resistance with deltoid exercise",
+                    "Rotator cuff: internal / external rotation isometrics, side-lying external rotation, standing external rotation with resistance band, standing internal rotation with resistance band, internal rotation, external rotation, side-lying ABD \u2192 standing ABD",
+                    "Gentle glenohumeral joint and scapulothoracic joint mobilizations",
+                    "Motor control:",
+                    "IR/ER and Flex 90\u2013125\u00B0 (rhythmic stabilization)",
+                    "Quadruped alternating isometrics and ball stabilization on wall",
+                    "PNF \u2013 D1 diagonal lifts, PNF \u2013 D2 diagonal lifts",
+                    "Other joints and muscles:",
+                    "Loaded concentric and gradually progress to eccentric biceps curl",
+                    "Resisted triceps strengthening exercise",
+                    "Seated triceps push-up",
+                    "Resisted wrist strengthening exercise"
+                ],
+                criteria: [
+                    "Criteria to progress to Phase 4:",
+                    "Clearance from Dr and ALL milestone criteria have been met",
+                    "Maintains pain-free PROM and AROM",
+                    "Performs all exercises demonstrating symmetric scapular mechanics"
+                ],
+                termination: []
+            },
+            4: {
+                goals: [
+                    "Continued strengthening while progressing speed and strength",
+                    "Integrate all components of the kinetic chain into recovery (e.g. cardiovascular, core, lower extremity strength and flexibility)"
+                ],
+                precautions: [],
+                interventions: [
+                    "Home exercise program:",
+                    "Continued strength gains",
+                    "Continued progression toward a return to functional and recreational activities within limits as identified by progress made during rehabilitation and outlined by surgeon & PT"
+                ],
+                criteria: [],
+                termination: [
+                    "Subjective assessment:",
+                    "University of California at Los Angeles (UCLA) Shoulder Rating Scale",
+                    "Constant-Murley Shoulder Score (CMS)",
+                    "Objective assessment:",
+                    "Symmetrical scapulothoracic mobility and strength",
+                    "Complete functional progression with minimal pain",
+                    "> Patient is able to maintain pain-free shoulder AROM and demonstrates proper shoulder mechanics (typically 80\u2013120\u00B0 of elevation with functional ER of about 30\u00B0)",
+                    "> Typically able to complete light household and work activities"
+                ]
+            }
+        };
+
+        var opDate = null, daysPast = 0;
+
+        function isHead(t){ return /:$/.test(t) && !/^> /.test(t); }
+        function visible(items, proto, w){
+            var out = [];
+            (items || []).forEach(function(raw){
+                var it = (typeof raw === 'string') ? { t: raw } : raw;
+                if (it.p === 'F' && proto !== 'fracture') return;
+                if (it.p === 'D' && proto !== 'degenerative') return;
+                if (it.from !== undefined && w < it.from) return;
+                if (it.to !== undefined && w > it.to) return;
+                out.push(it);
+            });
+            return out.filter(function(it, i){
+                if (!isHead(it.t)) return true;
+                var nx = out[i + 1];
+                return !!nx && !isHead(nx.t);
+            });
+        }
+        function renderList(listId, items, boxId){
+            var ul = $(listId);
+            var box = boxId ? $(boxId) : null;
+            if (!items.length){
+                ul.innerHTML = '';
+                if (box) box.style.display = 'none';
+                return;
+            }
+            if (box) box.style.display = '';
+            var html = '';
+            items.forEach(function(it){
+                var t = it.t, cls = '';
+                if (/^> /.test(t)){ cls = 'rsa-sub'; t = t.slice(2); }
+                else if (isHead(t)) cls = 'rsa-head';
+                var tags = '';
+                if (it.p === 'F') tags += ' <span class="rsa-tag rsa-tag-f">Fracture</span>';
+                if (it.p === 'D') tags += ' <span class="rsa-tag rsa-tag-d">Degenerative</span>';
+                if (it.wk) tags += ' <span class="rsa-tag rsa-tag-wk">' + esc(it.wk) + '</span>';
+                html += '<li' + (cls ? ' class="' + cls + '"' : '') + '>' + esc(t) + tags + '</li>';
+            });
+            ul.innerHTML = html;
+        }
+        function listText(items){
+            if (!items.length) return '- Nil';
+            return items.map(function(it){
+                if (/^> /.test(it.t)) return '   o ' + it.t.slice(2);
+                return isHead(it.t) ? it.t : '- ' + it.t;
+            }).join('\n');
+        }
+
+        function getOpts(){ return { proto: $('rsa-protocol').value, phaseSel: $('rsa-phaseSel').value }; }
+        function datePhase(w, proto){
+            var s = PHASE_START[proto];
+            if (w >= s[4]) return 4;
+            if (w >= s[3]) return 3;
+            if (w >= s[2]) return 2;
+            return 1;
+        }
+        function phaseRange(p, proto){
+            var s = PHASE_START[proto];
+            return p === 4 ? 'Wk 20+' : 'Wk ' + s[p] + '\u2013' + (s[p + 1] - 1);
+        }
+        function resolvePhase(w, proto, sel){
+            var dp = datePhase(w, proto);
+            var r = { phase: dp, held: false, notes: [] };
+            if (sel === 'auto') return r;
+            var s = parseInt(sel, 10);
+            if (s > dp){
+                r.notes.push('Phase ' + s + ' cannot be ahead of the date-based phase for Week ' + w + ' \u2013 showing Phase ' + dp + '.');
+            } else if (s < dp){
+                r.phase = s;
+                r.held = true;
+                r.notes.push('Held in Phase ' + s + ' by therapist (date-based: Phase ' + dp + ') \u2013 criteria to progress not yet met.');
+            }
+            return r;
+        }
+
+        function populateWeekSelector(currentWeek){
+            var sel = $('rsa-weekSelector');
+            var html = '';
+            for (var i = 0; i <= MAX_WEEK; i++){
+                var label = 'Week ' + i;
+                var m = monthsBetween(opDate, addDays(opDate, i * 7));
+                if (m >= 3) label += ' / Month ' + m;
+                if (i === currentWeek) label += '  (current)';
+                html += '<option value="' + i + '"' + (i === currentWeek ? ' selected' : '') + '>' + esc(label) + '</option>';
+            }
+            sel.innerHTML = html;
+            sel.value = String(currentWeek);
+        }
+
+        function renderWeek(w){
+            if (!opDate) return;
+            var o = getOpts();
+            if (!o.proto) return;
+            var r = resolvePhase(w, o.proto, o.phaseSel);
+            var ph = PHASES[r.phase];
+            var weekStartDay = w * 7;
+            var weekStart = addDays(opDate, weekStartDay);
+
+            /* Header */
+            $('rsa-weekStartDate').textContent = fmtDate(weekStart);
+            $('rsa-weekHeader').textContent = 'Post-Operation Week ' + w;
+            var m = monthsBetween(opDate, weekStart);
+            var mt = m < 1 ? 'Less than 1 month post-op' : (m === 1 ? '1 month post-op' : m + ' months post-op');
+            $('rsa-dayRange').textContent = '(Day ' + weekStartDay + '\u2013' + (weekStartDay + 6) + ' \u00B7 ' + mt + ' \u00B7 ' + PROTO_NAME[o.proto] + ')';
+            var tm = monthsBetween(opDate, todayMid());
+            $('rsa-daysPastBadge').textContent = (tm < 3)
+                ? 'Day ' + daysPast + ' \u00B7 Week ' + Math.floor(daysPast / 7) + ' Post-Op (today)'
+                : 'Day ' + daysPast + ' \u00B7 Month ' + tm + ' Post-Op (today)';
+            $('rsa-phasePill').textContent = 'Phase ' + r.phase + ': ' + PHASE_TITLE[r.phase] + ' (' + phaseRange(r.phase, o.proto) + ')' + (r.held ? ' \u2013 HELD' : '');
+            var psw = PHASE_START[o.proto][r.phase];
+            $('rsa-phaseStartDate').textContent = fmtDate(addDays(opDate, psw * 7)) + ' (Week ' + psw + ')';
+
+            /* Lists */
+            var goals = visible(ph.goals, o.proto, w);
+            var prec = visible(ph.precautions, o.proto, w);
+            var iv = visible(ph.interventions, o.proto, w);
+            var crit = visible(ph.criteria, o.proto, w);
+            var term = visible(ph.termination, o.proto, w);
+            renderList('rsa-goalList', goals, 'rsa-goalBox');
+            renderList('rsa-precautionList', prec, 'rsa-precautionBox');
+            renderList('rsa-interventionList', iv);
+            renderList('rsa-criteriaList', crit, 'rsa-criteriaBox');
+            renderList('rsa-termList', term, 'rsa-termBox');
+
+            /* Notes */
+            var notes = r.notes.slice();
+            if (!r.held && psw > 0 && psw === w){
+                notes.push('Phase change this week: Phase ' + r.phase + ' starts on ' + fmtDate(addDays(opDate, psw * 7)) + ' (Week ' + psw + ').');
+            }
+            iv.forEach(function(it){
+                if (it.from !== undefined && it.from === w) notes.push('New from this week: ' + it.t + '.');
+            });
+            if (w === 12){
+                notes.push('Week 12: end of the 12-week shoulder dislocation precaution period (unless surgeon advises otherwise).');
+            }
+            if (m >= 5){
+                notes.push('Rehabilitation period terminates upon 5 months post-op \u2013 might be extended up to 1 year if required for physically active individuals.');
+            }
+            $('rsa-notesList').innerHTML = notes.map(function(n){ return '<li>' + esc(n) + '</li>'; }).join('');
+            $('rsa-notes').style.display = notes.length ? 'block' : 'none';
+
+            /* Record text */
+            var t = 'Reverse Shoulder Arthroplasty \u2013 ' + PROTO_NAME[o.proto] + '\n';
+            t += 'Phase ' + r.phase + ' \u2013 ' + PHASE_TITLE[r.phase] + '\n\n';
+            t += 'INTERVENTIONS:\n' + listText(iv) + '\n\n';
+            t += 'Precautions given and contraindications checked for EPT';
+            $('rsa-generatedText').value = t;
+        }
+
+        function generate(){
+            var str = ($('rsa-opDate').value || '').trim();
+            var errorMsg = $('rsa-dateError');
+            var mt = str.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+            function err(msg){ errorMsg.textContent = msg; errorMsg.style.display = 'block'; }
+            if (!mt){ err('Please enter a valid date in dd/mm/yyyy format.'); return; }
+            var d = parseInt(mt[1], 10), mo = parseInt(mt[2], 10) - 1, y = parseInt(mt[3], 10);
+            var od = new Date(y, mo, d);
+            if (od.getFullYear() !== y || od.getMonth() !== mo || od.getDate() !== d){ err('Invalid calendar date.'); return; }
+            od.setHours(0, 0, 0, 0);
+            var dp = Math.round((todayMid() - od) / 86400000);
+            if (dp < 0){ err('Operation date cannot be in the future.'); return; }
+            if (!$('rsa-protocol').value){ err('Please select the Protected (fracture) or Standard (degenerative) protocol.'); return; }
+            errorMsg.style.display = 'none';
+
+            opDate = od;
+            daysPast = dp;
+            var currentWeek = Math.min(Math.floor(dp / 7), MAX_WEEK);
+
+            $('rsa-emptyState').style.display = 'none';
+            var out = $('rsa-outputContainer');
+            out.classList.add('visible');
+            out.style.animation = 'none';
+            out.offsetHeight;
+            out.style.animation = 'fadeIn 0.5s ease-in-out';
+
+            populateWeekSelector(currentWeek);
+            renderWeek(currentWeek);
+        }
+
+        function rerender(){
+            if (opDate && $('rsa-weekSelector').value !== '') renderWeek(parseInt($('rsa-weekSelector').value, 10));
+        }
+
+        $('rsa-opDate').addEventListener('keydown', function(e){ if (e.key === 'Enter') generate(); });
+        $('rsa-btnGenerate').addEventListener('click', generate);
+        $('rsa-btnCopy').addEventListener('click', function(){ copyText($('rsa-generatedText').value); });
+        $('rsa-weekSelector').addEventListener('change', rerender);
+        $('rsa-phaseSel').addEventListener('change', rerender);
+        $('rsa-protocol').addEventListener('change', function(){
+            var e = $('rsa-dateError');
+            if ($('rsa-protocol').value && /protocol/i.test(e.textContent)) e.style.display = 'none';
+            rerender();
+        });
+    }
+
+    /* ============================================================
+       UCLA SHOULDER RATING SCALE (Total 35)
+       ============================================================ */
+    function initUCLA(){
+        if (!$('panel-ucla')) return;
+        var ITEMS = [
+            { key: 'pain', box: 'ucla-pain', badge: 'ucla-s1', name: 'Pain', short: 'Pain', max: 10, opts: [
+                { l: 'None', s: 10 },
+                { l: 'Occasional and slight', s: 8 },
+                { l: 'Present during heavy or particular activities only; salicylates used occasionally', s: 6 },
+                { l: 'None or little at rest, present during light activities; salicylates used frequently', s: 4 },
+                { l: 'Present always but bearable; strong medication occasionally', s: 2 },
+                { l: 'Present always and unbearable; strong medication frequently', s: 1 }
+            ]},
+            { key: 'func', box: 'ucla-func', badge: 'ucla-s2', name: 'Function', short: 'Function', max: 10, opts: [
+                { l: 'Normal activities', s: 10 },
+                { l: 'Slight restriction only; able to work above shoulder level', s: 8 },
+                { l: 'Most housework, shopping and driving possible; able to do hair and to dress and undress, including fastening brassiere', s: 6 },
+                { l: 'Able to do light housework or most activities of daily living', s: 4 },
+                { l: 'Only light activities possible', s: 2 },
+                { l: 'Unable to use limb', s: 1 }
+            ]},
+            { key: 'flex', box: 'ucla-flex', badge: 'ucla-s3', name: 'Active forward flexion', short: 'Flexion', max: 5, opts: [
+                { l: '\u2265 150\u00B0', s: 5 },
+                { l: '120\u2013150\u00B0', s: 4 },
+                { l: '90\u2013120\u00B0', s: 3 },
+                { l: '45\u201390\u00B0', s: 2 },
+                { l: '30\u201345\u00B0', s: 1 },
+                { l: '< 30\u00B0', s: 0 }
+            ]},
+            { key: 'str', box: 'ucla-str', badge: 'ucla-s4', name: 'Strength of forward flexion', short: 'Strength', max: 5, opts: [
+                { l: 'Grade 5 (normal)', s: 5 },
+                { l: 'Grade 4 (good)', s: 4 },
+                { l: 'Grade 3 (fair)', s: 3 },
+                { l: 'Grade 2 (poor)', s: 2 },
+                { l: 'Grade 1 (muscle contraction)', s: 1 },
+                { l: 'Grade 0 (nothing)', s: 0 }
+            ]},
+            { key: 'sat', box: 'ucla-sat', badge: 'ucla-s5', name: 'Satisfaction of the patient', short: 'Satisfaction', max: 5, opts: [
+                { l: 'Satisfied and better', s: 5 },
+                { l: 'Not satisfied and worse', s: 0 }
+            ]}
+        ];
+        var S = {};
+
+        ITEMS.forEach(function(it){
+            S[it.key] = null;
+            buildSingle(it.box, it.opts, function(o){ S[it.key] = o; badge(it.badge, o.s); calc(); });
+        });
+
+        function grade(t){
+            if (t >= 34) return ['excellent', 'Excellent'];
+            if (t >= 28) return ['good', 'Good'];
+            if (t >= 21) return ['fair', 'Fair'];
+            return ['poor', 'Poor'];
+        }
+
+        function calc(){
+            var n = 0, sum = 0, parts = [];
+            ITEMS.forEach(function(it){
+                var o = S[it.key];
+                if (o){ n++; sum += o.s; parts.push(it.short + ': ' + o.s); }
+            });
+            var tv = $('ucla-totalVal'), bd = $('ucla-bd'), ta = $('ucla-generatedText'), ip = $('ucla-interp');
+            if (!n){
+                tv.textContent = '--'; tv.style.opacity = '1';
+                bd.textContent = 'Complete all items';
+                ta.value = ''; ip.style.display = 'none';
+                return;
+            }
+            tv.textContent = sum;
+            if (n === ITEMS.length){
+                var g = grade(sum);
+                tv.style.opacity = '1';
+                bd.textContent = parts.join(' | ');
+                ip.className = 'om-interp ' + g[0];
+                ip.textContent = 'UCLA ' + sum + '/35 \u2014 ' + g[1];
+                ip.style.display = 'block';
+                var t = 'UCLA Shoulder Rating Scale (Total 35)\n';
+                ITEMS.forEach(function(it){ t += it.name + ': ' + S[it.key].s + '/' + it.max + ' \u2013 ' + S[it.key].l + '\n'; });
+                t += 'Total: ' + sum + '/35 (' + g[1] + ')';
+                ta.value = t;
+            } else {
+                tv.style.opacity = '.55';
+                bd.textContent = parts.join(' | ') + ' (incomplete)';
+                ta.value = ''; ip.style.display = 'none';
+            }
+        }
+
+        $('ucla-resetBtn').addEventListener('click', function(){
+            ITEMS.forEach(function(it){ S[it.key] = null; badge(it.badge, null); });
+            each(document.querySelectorAll('#panel-ucla .kss-opt-item'), function(x){ x.classList.remove('sel'); });
+            calc();
+        });
+        $('ucla-btnCopy').addEventListener('click', function(){
+            if (!$('ucla-generatedText').value){ toast('Complete all 5 items first.'); return; }
+            copyText($('ucla-generatedText').value);
+        });
+        calc();
+    }
+
+    /* ============================================================
+       CONSTANT-MURLEY SCORE (Total 100)
+       ============================================================ */
+    function initCMS(){
+        if (!$('panel-cms')) return;
+
+        var AGES = ['21-30', '31-40', '41-50', '51-60', '61-70', '71-80', '81-90', '91-100'];
+        var REF = {
+            M: [[24, '98 \u00B1 4.2'], [22, '93 \u00B1 3.4'], [19, '92 \u00B1 3.6'], [15, '90 \u00B1 3.1'], [12, '83 \u00B1 4.2'], [11, '75 \u00B1 3.6'], [null, '66 \u00B1 3.1'], [null, '56 \u00B1 4.3']],
+            F: [[23, '97 \u00B1 4.7'], [20, '90 \u00B1 4.1'], [14, '80 \u00B1 3.8'], [10, '73 \u00B1 2.8'], [9, '70 \u00B1 4.0'], [6, '69 \u00B1 3.9'], [null, '64 \u00B1 2.9'], [null, '52 \u00B1 5.1']]
+        };
+        var SLEEP = [{ l: 'Undisturbed sleep', s: 2 }, { l: 'Occasional disturbance', s: 1 }, { l: 'Every night', s: 0 }];
+        var HAND = [{ l: 'Below the waist', s: 0 }, { l: 'Up to the waist', s: 2 }, { l: 'Up to the xiphoid / sternum', s: 4 },
+                    { l: 'Up to the neck', s: 6 }, { l: 'Up to the top of the head', s: 8 }, { l: 'Above the head', s: 10 }];
+        var ER = ['Hands behind head, elbows forward', 'Hands behind head, elbows back',
+                  'Hands to the top of the head, elbows forward', 'Hands to the top of the head, elbows back',
+                  'Full elevation of the arms'];
+        var IR = [{ l: 'Lateral aspect of the thigh', s: 0 }, { l: 'Behind the buttock', s: 2 }, { l: 'Sacroiliac joint', s: 4 },
+                  { l: 'Waist', s: 6 }, { l: '12th thoracic vertebra', s: 8 }, { l: 'Interscapular level', s: 10 }];
+
+        function blank(){
+            return { dom: null, aff: null, painX: null, pain: null, sleep: null, work: null, rec: null, hand: null,
+                     flexDeg: null, flex: null, abdDeg: null, abd: null, er: [false, false, false, false, false], erNone: false,
+                     ir: null, strBest: null, strength: null };
+        }
+        var S = blank();
+
+        var ageSel = $('cms-age');
+        AGES.forEach(function(a){
+            var op = document.createElement('option');
+            op.value = a;
+            op.textContent = a.replace('-', '\u2013') + ' years';
+            ageSel.appendChild(op);
+        });
+
+        function bindToggle(rowId, key){
+            var row = $(rowId);
+            row.addEventListener('click', function(e){
+                var b = e.target.closest ? e.target.closest('.kss-align-btn') : null;
+                if (!b) return;
+                S[key] = b.getAttribute('data-val');
+                each(row.querySelectorAll('.kss-align-btn'), function(x){ x.classList.toggle('sel', x === b); });
+                calc();
+            });
+        }
+        bindToggle('cms-dom', 'dom');
+        bindToggle('cms-aff', 'aff');
+        ageSel.addEventListener('change', calc);
+        $('cms-sex').addEventListener('change', calc);
+
+        buildSingle('cms-sleep', SLEEP, function(o){ S.sleep = o; calc(); });
+        buildSingle('cms-hand', HAND, function(o){ S.hand = o; calc(); });
+        buildSingle('cms-ir', IR, function(o){ S.ir = o; calc(); });
+
+        /* External rotation – multi-select */
+        var erBox = $('cms-er'), erEls = [];
+        var noneEl = mkOpt('None of the above achieved painlessly', '0');
+        ER.forEach(function(l, i){
+            var d = mkOpt(l, '+2');
+            d.classList.add('cms-multi');
+            d.addEventListener('click', function(){
+                S.er[i] = !S.er[i];
+                d.classList.toggle('sel', S.er[i]);
+                S.erNone = false;
+                noneEl.classList.remove('sel');
+                calc();
+            });
+            erEls.push(d);
+            erBox.appendChild(d);
+        });
+        noneEl.addEventListener('click', function(){
+            S.er = [false, false, false, false, false];
+            erEls.forEach(function(x){ x.classList.remove('sel'); });
+            S.erNone = true;
+            noneEl.classList.add('sel');
+            calc();
+        });
+        erBox.appendChild(noneEl);
+
+        function num(id){ var el = $(id); var v = parseFloat(el.value); return (el.value === '' || isNaN(v)) ? null : v; }
+        function adlPts(cm){ if (cm <= 3) return 4; if (cm <= 6) return 3; if (cm <= 9) return 2; if (cm <= 12) return 1; return 0; }
+        function romPts(d){ if (d <= 30) return 0; if (d <= 60) return 2; if (d <= 90) return 4; if (d <= 120) return 6; if (d <= 150) return 8; return 10; }
+        function setPts(id, val, bad){
+            var el = $(id);
+            el.className = 'cms-pts' + (bad ? ' bad' : '');
+            el.textContent = bad ? bad : (val === null ? '' : '\u2192 ' + val + ' pts');
+        }
+        function readRange(id, ptsId, min, max, fn, badMsg){
+            var v = num(id);
+            if (v === null){ setPts(ptsId, null); return { raw: null, pts: null }; }
+            if (v < min || v > max){ setPts(ptsId, null, badMsg); return { raw: null, pts: null }; }
+            var p = fn(v);
+            setPts(ptsId, p);
+            return { raw: v, pts: p };
+        }
+        function erCount(){ return S.er.filter(function(x){ return x; }).length; }
+
+        function readInputs(){
+            var a = readRange('cms-painIn', 'cms-p-pain', 0, 15, function(x){ return Math.max(0, Math.min(15, Math.round(15 - x))); }, '0\u201315 cm only');
+            S.painX = a.raw; S.pain = a.pts;
+            S.work = readRange('cms-workIn', 'cms-p-work', 0, 15, adlPts, '0\u201315 cm only').pts;
+            S.rec = readRange('cms-recIn', 'cms-p-rec', 0, 15, adlPts, '0\u201315 cm only').pts;
+            var f = readRange('cms-flexIn', 'cms-p-flex', 0, 180, romPts, '0\u2013180\u00B0 only');
+            S.flexDeg = f.raw; S.flex = f.pts;
+            var b = readRange('cms-abdIn', 'cms-p-abd', 0, 180, romPts, '0\u2013180\u00B0 only');
+            S.abdDeg = b.raw; S.abd = b.pts;
+            var vals = ['cms-str1', 'cms-str2', 'cms-str3'].map(num).filter(function(v){ return v !== null && v >= 0; });
+            if (!vals.length){ S.strBest = null; S.strength = null; setPts('cms-p-str', null); }
+            else {
+                S.strBest = Math.max.apply(null, vals);
+                var lb = ($('cms-strUnit').value === 'kg') ? S.strBest * 2.2 : S.strBest;
+                S.strength = Math.min(25, Math.round(lb * 10) / 10);
+                setPts('cms-p-str', S.strength);
+            }
+        }
+
+        function calc(){
+            readInputs();
+            var erScore = erCount() > 0 ? erCount() * 2 : (S.erNone ? 0 : null);
+            setPts('cms-p-er', erScore);
+            var B = (S.sleep && S.work !== null && S.rec !== null && S.hand) ? S.sleep.s + S.work + S.rec + S.hand.s : null;
+            var C = (S.flex !== null && S.abd !== null && erScore !== null && S.ir) ? S.flex + S.abd + erScore + S.ir.s : null;
+            badge('cms-sA', S.pain);
+            badge('cms-sB', B);
+            badge('cms-sC', C);
+            badge('cms-sD', S.strength);
+
+            /* Reference values */
+            var age = ageSel.value, sex = $('cms-sex').value, refEl = $('cms-ref'), ref = null;
+            if (age && sex){
+                var rv = REF[sex][AGES.indexOf(age)];
+                ref = { label: age.replace('-', '\u2013') + ' yrs, ' + (sex === 'M' ? 'Male' : 'Female'), cs: rv[1], str: rv[0] };
+                refEl.textContent = 'Age/sex-matched reference (' + ref.label + '): Constant score ' + ref.cs + (ref.str !== null ? ' \u00B7 Strength ' + ref.str : '');
+                refEl.style.display = 'block';
+            } else {
+                refEl.style.display = 'none';
+            }
+
+            /* Total */
+            var items = [S.pain, B, C, S.strength], names = ['Pain', 'ADL', 'Movement', 'Strength'];
+            var sum = 0, n = 0, parts = [];
+            items.forEach(function(v, i){ if (v !== null){ sum += v; n++; parts.push(names[i] + ': ' + v); } });
+            sum = Math.round(sum * 10) / 10;
+            var tv = $('cms-totalVal'), bd = $('cms-bd'), ta = $('cms-generatedText');
+            if (!n){
+                tv.textContent = '--'; tv.style.opacity = '1';
+                bd.textContent = 'Complete all items'; ta.value = '';
+                return;
+            }
+            tv.textContent = sum;
+            if (n === 4){
+                tv.style.opacity = '1';
+                bd.textContent = parts.join(' | ');
+                ta.value = buildNotes(B, C, erScore, sum, ref);
+            } else {
+                tv.style.opacity = '.55';
+                bd.textContent = parts.join(' | ') + ' (incomplete)';
+                ta.value = '';
+            }
+        }
+
+        function buildNotes(B, C, er, total, ref){
+            var t = 'Constant-Murley Score (Total 100)\n';
+            if (S.dom || S.aff) t += 'Dominant hand: ' + (S.dom || '-') + ' | Affected arm: ' + (S.aff || '-') + '\n';
+            t += 'A. Pain: ' + S.pain + '/15 (VAS mark ' + S.painX + ' cm from "No pain")\n';
+            t += 'B. ADL: ' + B + '/20 (Sleep ' + S.sleep.s + ', Work ' + S.work + ', Recreation ' + S.rec +
+                 ', Hand level ' + S.hand.s + ' \u2013 ' + S.hand.l + ')\n';
+            t += 'C. Movement: ' + C + '/40 (Forward elevation ' + S.flex + ' \u2013 ' + S.flexDeg + '\u00B0, Lateral elevation ' +
+                 S.abd + ' \u2013 ' + S.abdDeg + '\u00B0, ER ' + er + ', IR ' + S.ir.s + ' \u2013 ' + S.ir.l + ')\n';
+            t += 'D. Strength: ' + S.strength + '/25 (best of 3: ' + S.strBest + ' ' + $('cms-strUnit').value + ')\n';
+            t += 'Total: ' + total + '/100';
+            if (ref) t += '\nAge/sex-matched reference (' + ref.label + '): ' + ref.cs;
+            return t;
+        }
+
+        ['cms-painIn', 'cms-workIn', 'cms-recIn', 'cms-flexIn', 'cms-abdIn', 'cms-str1', 'cms-str2', 'cms-str3'].forEach(function(id){
+            $(id).addEventListener('input', calc);
+        });
+        $('cms-strUnit').addEventListener('change', calc);
+
+        $('cms-resetBtn').addEventListener('click', function(){
+            S = blank();
+            ['cms-painIn', 'cms-workIn', 'cms-recIn', 'cms-flexIn', 'cms-abdIn', 'cms-str1', 'cms-str2', 'cms-str3'].forEach(function(id){ $(id).value = ''; });
+            ageSel.value = '';
+            $('cms-sex').value = '';
+            $('cms-strUnit').value = 'kg';
+            each(document.querySelectorAll('#panel-cms .kss-opt-item, #panel-cms .kss-align-btn'), function(x){ x.classList.remove('sel'); });
+            calc();
+        });
+        $('cms-btnCopy').addEventListener('click', function(){
+            if (!$('cms-generatedText').value){ toast('Complete all 4 sections first.'); return; }
+            copyText($('cms-generatedText').value);
+        });
+        calc();
+    }
+
+    /* ============================================================
+       SAFE START
+       ============================================================ */
+    function safe(name, fn, errBoxId){
+        var box = errBoxId ? $(errBoxId) : null;
+        try {
+            fn();
+            if (box) box.style.display = 'none';
+        } catch (err){
+            if (window.console && console.error) console.error(name + ' failed to start:', err);
+            var msg = name + ' failed to start: ' + (err && err.message ? err.message : err);
+            if (box){ box.style.display = 'block'; box.textContent = msg + ' \u2013 please screenshot this.'; }
+            else toast(msg);
+        }
+    }
+    function boot(){
+        safe('RSA tool', initRSA, 'rsa-loadError');
+        safe('UCLA tool', initUCLA);
+        safe('Constant-Murley tool', initCMS);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+    else boot();
+})();
+</script>
+<!-- ===================== END RSA + UCLA + CONSTANT-MURLEY SCRIPT ===================== -->
+    
 <!-- (Old "UPPER LIMB SCRIPT 1: DATE AUTO-FORMAT" removed – all date fields now use
      the shared "SHARED DATE AUTO-FORMAT" script at the top of this block.) -->
 
