@@ -1715,7 +1715,7 @@
             </div>
         </div>
 
-        <!-- ===================== TOTAL HIP REPLACEMENT PANEL (LL) ===================== -->
+       <!-- ===================== TOTAL HIP REPLACEMENT PANEL (LL) ===================== -->
         <div id="panel-thr" class="protocol-panel">
             <div class="acl-header">
                 <h1>PWH Physio Total Hip Replacement (THR) Rehab Protocol</h1>
@@ -1745,18 +1745,8 @@
                             <option value="active">Physically active / young</option>
                         </select>
                     </div>
-                    <div class="tfcc-field">
-                        <label class="acl-label" for="thr-phaseSel">Phase</label>
-                        <select id="thr-phaseSel" class="tfcc-select">
-                            <option value="auto">Auto (by timeline)</option>
-                            <option value="p1">Phase 1 &ndash; Early phase (Wk 0&ndash;6)</option>
-                            <option value="p1prog">Phase 1 &ndash; Progression</option>
-                            <option value="p2">Phase 2 &ndash; Intermediate strengthening (Wk 7&ndash;12)</option>
-                            <option value="p3">Phase 3 &ndash; Return to recreational sports (Wk 13&ndash;24, active only)</option>
-                        </select>
-                    </div>
                 </div>
-                <p class="acl-helper-text">Format: Day/Month/Year (e.g., 25/01/2024). Progression is criteria-based &ndash; select a phase manually to hold the patient in an earlier phase if the criteria are not yet met. Phase 1 progression is selected manually.</p>
+                <p class="acl-helper-text">Format: Day/Month/Year (e.g., 25/01/2024). Progression is criteria-based.</p>
                 <p id="thr-dateError" class="acl-error">Invalid date format.</p>
             </div>
 
@@ -1773,8 +1763,6 @@
                     <div class="status-title">
                         <h2 id="thr-weekHeader">Post-Operation - Week</h2>
                         <p id="thr-dayRange">Day range</p>
-                        <span class="tfcc-phase-pill" id="thr-phasePill">Phase</span>
-                        <span class="ul-phase-start">First day of this phase: <strong id="thr-phaseStartDate">--</strong></span>
                     </div>
                     <div class="days-badge">
                         <span id="thr-daysPastBadge">0 Days Post-Op</span>
@@ -2504,19 +2492,9 @@
                             <option value="degenerative">Standard protocol (degenerative cases)</option>
                         </select>
                     </div>
-                    <div class="tfcc-field">
-                        <label class="acl-label" for="rsa-phaseSel">Phase</label>
-                        <select id="rsa-phaseSel" class="tfcc-select">
-                            <option value="auto">Auto (by timeline)</option>
-                            <option value="1">Phase 1 &ndash; Protection and healing</option>
-                            <option value="2">Phase 2 &ndash; Progressive motion recovery</option>
-                            <option value="3">Phase 3 &ndash; Progressive strengthening &amp; endurance</option>
-                            <option value="4">Phase 4 &ndash; Home exercise program</option>
-                        </select>
-                    </div>
                     <button type="button" id="rsa-btnGenerate" class="acl-btn">Enter</button>
                 </div>
-                <p class="acl-helper-text">Format: Day/Month/Year (e.g., 25/01/2026). Timeline &ndash; Fracture: P1 Wk 0&ndash;4, P2 Wk 5&ndash;11, P3 Wk 12&ndash;19, P4 Wk 20+. Degenerative: P1 Wk 0&ndash;2, P2 Wk 3&ndash;11, P3 Wk 12&ndash;19, P4 Wk 20+. Progression is criteria-based &ndash; select a phase manually to hold the patient in an earlier phase.</p>
+                <p class="acl-helper-text">Format: Day/Month/Year (e.g., 25/01/2026). Progression is criteria-based.</p>
                 <p id="rsa-dateError" class="acl-error">Invalid date format.</p>
             </div>
 
@@ -2533,8 +2511,6 @@
                     <div class="status-title">
                         <h2 id="rsa-weekHeader">Post-Operation Week</h2>
                         <p id="rsa-dayRange">Day range</p>
-                        <span class="tfcc-phase-pill" id="rsa-phasePill">Phase</span>
-                        <span class="ul-phase-start">First day of this phase: <strong id="rsa-phaseStartDate">--</strong></span>
                     </div>
                     <div class="days-badge">
                         <span id="rsa-daysPastBadge">0 Days Post-Op</span>
@@ -3899,9 +3875,9 @@
        TOTAL HIP REPLACEMENT TOOL  (PWH-PT-PC-PT-027 v01)
        List items:  "> text" = sub-point of the item above
                     "text:"  = heading
-       Phase by post-op week: Wk 0-6 Phase 1, Wk 7-12 Phase 2,
-       Wk 13+ Phase 3 (active) / Phase 2 endpoint (geriatric).
-       Phase 1 progression is selected manually.
+       Content by post-op week: Wk 0-6 Phase 1 content (incl. progression),
+       Wk 7-12 Phase 2 content, Wk 13+ Phase 3 content (active) /
+       Phase 2 content continued (geriatric).
        ============================================================ */
     function initTHRTool(){
         var THR_MAX_WEEK = 52;
@@ -4097,27 +4073,15 @@
             "Patient-reported outcome measures: score ≥ 90%"
         ];
 
-        var PHASE_RANK = { p1: 1, p1prog: 1.5, p2: 2, p3: 3 };
-        var PHASE_LABEL = { p1: "Phase 1", p1prog: "Phase 1 (progression)", p2: "Phase 2", p3: "Phase 3" };
-        var PHASE_START_DAY = { p1: 0, p1prog: 0, p2: 49, p3: 91 };
-
+        /* Builds the content for a week. "p1" always includes the Phase 1 progression. */
         function buildContent(phase, weekNum, approach, group){
-            var d = { phase: "", goals: [], precautions: [], interventions: [], criteria: [], showNorms: false };
-            if (phase === "p1" || phase === "p1prog"){
-                d.phase = (phase === "p1")
-                    ? "Phase 1 \u2013 Early Phase (Post-op 0\u20136/52)"
-                    : "Phase 1 \u2013 Early Phase, Progression (Post-op 0\u20136/52)";
-                d.goals = P1_GOALS.slice();
+            var d = { goals: [], precautions: [], interventions: [], criteria: [], showNorms: false };
+            if (phase === "p1"){
+                d.goals = P1_GOALS.concat(P1_PROG_GOALS);
                 d.precautions = PRECAUTIONS[approach].concat(PRECAUTIONS_COMMON);
-                d.interventions = p1Interventions(approach);
-                if (phase === "p1prog"){
-                    d.goals = d.goals.concat(P1_PROG_GOALS);
-                    d.interventions = d.interventions.concat(p1Progression(approach));
-                }
+                d.interventions = p1Interventions(approach).concat(p1Progression(approach));
                 d.criteria = P1_CRITERIA.slice();
             } else if (phase === "p2"){
-                d.phase = "Phase 2 \u2013 Intermediate Strengthening Phase (Post-op 7\u201312/52)";
-                if (weekNum >= 12 && group === "geriatric") d.phase += " \u2013 rehabilitation period terminates at 3 months post-op";
                 d.goals = P2_GOALS.slice();
                 d.precautions = P2_PRECAUTIONS.slice();
                 d.interventions = P2_INTERVENTIONS.slice();
@@ -4130,8 +4094,6 @@
                     d.showNorms = true;
                 }
             } else {
-                d.phase = "Phase 3 \u2013 Return to Recreational Sports Phase (Post-op 13\u201324/52)";
-                if (weekNum >= 24) d.phase += " \u2013 extended up to 1 year if required";
                 d.goals = P3_GOALS.slice();
                 d.precautions = [];
                 d.interventions = P3_INTERVENTIONS.slice();
@@ -4140,30 +4102,11 @@
             return d;
         }
 
-        function datePhaseForWeek(w, group){
+        /* Which content set to show for a post-op week (automatic, by timeline) */
+        function contentForWeek(w, group){
             if (w <= 6) return "p1";
             if (w <= 12) return "p2";
             return group === "active" ? "p3" : "p2";
-        }
-
-        function resolvePhase(weekNum, o){
-            var datePhase = datePhaseForWeek(weekNum, o.group);
-            var res = { phase: datePhase, datePhase: datePhase, held: false, notes: [] };
-            if (o.phaseSel === 'auto') return res;
-            if (o.phaseSel === 'p3' && o.group !== 'active'){
-                res.notes.push('Phase 3 is for physically active / young patients only \u2013 showing the date-based phase (' + PHASE_LABEL[datePhase] + ').');
-            } else if (PHASE_RANK[o.phaseSel] > Math.max(PHASE_RANK[datePhase], datePhase === 'p1' ? 1.5 : 0)){
-                res.notes.push(PHASE_LABEL[o.phaseSel] + ' cannot be ahead of the date-based phase for Week ' + weekNum + ' \u2013 showing ' + PHASE_LABEL[datePhase] + '.');
-            } else {
-                res.phase = o.phaseSel;
-                if (PHASE_RANK[res.phase] < PHASE_RANK[datePhase]){
-                    res.held = true;
-                    res.notes.push('Held in ' + PHASE_LABEL[res.phase] + ' by therapist (date-based: ' + PHASE_LABEL[datePhase] + ') \u2013 criteria to progress not yet met.');
-                } else if (res.phase === 'p1prog'){
-                    res.notes.push('Phase 1 progression selected by therapist.');
-                }
-            }
-            return res;
         }
 
         function renderTHRList(elementId, items, emptyMsg){
@@ -4204,8 +4147,7 @@
         function getOpts(){
             return {
                 approach: document.getElementById('thr-approach').value,
-                group: document.getElementById('thr-group').value,
-                phaseSel: document.getElementById('thr-phaseSel').value
+                group: document.getElementById('thr-group').value
             };
         }
 
@@ -4233,9 +4175,8 @@
         function renderTHRWeek(weekNum){
             if (!thrOpDateGlobal) return;
             var o = getOpts();
-            var r = resolvePhase(weekNum, o);
-            var data = buildContent(r.phase, weekNum, o.approach, o.group);
-            if (r.held) data.phase += ' \u2013 HELD';
+            var contentKey = contentForWeek(weekNum, o.group);
+            var data = buildContent(contentKey, weekNum, o.approach, o.group);
 
             var weekStartDay = weekNum * 7;
             var weekStart = addDays(thrOpDateGlobal, weekStartDay);
@@ -4253,22 +4194,14 @@
             document.getElementById('thr-daysPastBadge').innerText = (tm < 3)
                 ? 'Day ' + thrActualDaysPast + ' \u00B7 Week ' + Math.floor(thrActualDaysPast / 7) + ' Post-Op (today)'
                 : 'Day ' + thrActualDaysPast + ' \u00B7 Month ' + tm + ' Post-Op (today)';
-            document.getElementById('thr-phasePill').innerText = data.phase;
-            var phaseStartDay = PHASE_START_DAY[r.phase];
-            document.getElementById('thr-phaseStartDate').innerText =
-                formatDateDDMMYYYY(addDays(thrOpDateGlobal, phaseStartDay)) + ' (Week ' + (phaseStartDay / 7) + ')';
 
-            /* Notes */
-            var notes = r.notes.slice();
-            if (!r.held && phaseStartDay > 0 && phaseStartDay === weekStartDay){
-                notes.push('Phase change this week: ' + PHASE_LABEL[r.phase] + ' starts on Day ' + phaseStartDay +
-                    ' (' + formatDateDDMMYYYY(addDays(thrOpDateGlobal, phaseStartDay)) + ').');
-            }
+            /* Notes (non-phase notes only) */
+            var notes = [];
             if (o.group === 'geriatric' && weekNum >= 13){
                 notes.push('Rehabilitation period terminates at 3 months post-op \u2013 consider discharge with outcome measures.');
             }
             if (o.group === 'active' && weekNum >= 25){
-                notes.push('Beyond the 24-week protocol timeline \u2013 Phase 3 may be extended up to 1 year if required.');
+                notes.push('Beyond the 24-week protocol timeline \u2013 may be extended up to 1 year if required.');
             }
             var notesList = document.getElementById('thr-notesList');
             notesList.innerHTML = '';
@@ -4281,7 +4214,7 @@
 
             /* Lists */
             renderTHRList('thr-goalList', data.goals);
-            renderTHRList('thr-precautionList', data.precautions, 'No specific precautions listed in protocol for this phase');
+            renderTHRList('thr-precautionList', data.precautions, 'No specific precautions listed in protocol for this period');
             renderTHRList('thr-interventionList', data.interventions);
             renderCriteria('thr-criteriaContent', 'thr-criteriaBox', data.criteria);
             document.getElementById('thr-cstNorms').style.display = data.showNorms ? 'block' : 'none';
@@ -4289,7 +4222,7 @@
             /* Record text */
             var t = 'THR \u2013 ' + APPROACH_NAMES[o.approach] + ' approach \u2013 ' + GROUP_NAMES[o.group] + '\n\n';
             t += 'INTERVENTIONS:\n' + listText(data.interventions) + '\n\n';
-            if (r.phase === 'p1' || r.phase === 'p1prog'){
+            if (contentKey === 'p1'){
                 t += 'APPROACH PRECAUTIONS:\n' + listText(PRECAUTIONS[o.approach].slice(1).concat([PRECAUTIONS_COMMON[0]])) + '\n\n';
             }
             t += 'Precautions given and contraindications checked for EPT';
@@ -4362,7 +4295,7 @@
         if (thrWeekSelector){
             thrWeekSelector.addEventListener('change', function(){ renderTHRWeek(parseInt(thrWeekSelector.value, 10)); });
         }
-        ['thr-approach', 'thr-group', 'thr-phaseSel'].forEach(function(id){
+        ['thr-approach', 'thr-group'].forEach(function(id){
             var el = document.getElementById(id);
             if (el) el.addEventListener('change', rerenderTHR);
         });
@@ -5534,6 +5467,7 @@
        Items: plain string = both protocols, always shown
               { t, p:'F'|'D', from, to, wk } = protocol-specific and/or week-limited
               "text:" = heading, "> text" = sub-point
+       Content changes automatically by post-op week.
        ============================================================ */
     function initRSA(){
         var panel = $('panel-rsa');
@@ -5543,15 +5477,15 @@
 
         var MAX_WEEK = 52;
         var PROTO_NAME = { fracture: 'Protected protocol (fracture cases)', degenerative: 'Standard protocol (degenerative cases)' };
-        var PHASE_START = { fracture: { 1: 0, 2: 5, 3: 12, 4: 20 }, degenerative: { 1: 0, 2: 3, 3: 12, 4: 20 } };
-        var PHASE_TITLE = { 1: 'Protection and healing', 2: 'Progressive motion recovery', 3: 'Progressive strengthening & endurance training', 4: 'Home exercise program' };
+        /* Week each content set starts (internal timeline only – not displayed) */
+        var CONTENT_START = { fracture: { 1: 0, 2: 5, 3: 12, 4: 20 }, degenerative: { 1: 0, 2: 3, 3: 12, 4: 20 } };
 
         var DISLOC = [
             "No shoulder motion behind back (NO combined shoulder adduction, internal rotation and extension)",
             "No glenohumeral (GH) extension beyond neutral"
         ];
 
-        var PHASES = {
+        var CONTENT = {
             1: {
                 goals: [
                     "Minimize stiffness in the glenohumeral joint with staged passive motion goals",
@@ -5742,31 +5676,13 @@
             }).join('\n');
         }
 
-        function getOpts(){ return { proto: $('rsa-protocol').value, phaseSel: $('rsa-phaseSel').value }; }
-        function datePhase(w, proto){
-            var s = PHASE_START[proto];
+        function getOpts(){ return { proto: $('rsa-protocol').value }; }
+        function contentForWeek(w, proto){
+            var s = CONTENT_START[proto];
             if (w >= s[4]) return 4;
             if (w >= s[3]) return 3;
             if (w >= s[2]) return 2;
             return 1;
-        }
-        function phaseRange(p, proto){
-            var s = PHASE_START[proto];
-            return p === 4 ? 'Wk 20+' : 'Wk ' + s[p] + '\u2013' + (s[p + 1] - 1);
-        }
-        function resolvePhase(w, proto, sel){
-            var dp = datePhase(w, proto);
-            var r = { phase: dp, held: false, notes: [] };
-            if (sel === 'auto') return r;
-            var s = parseInt(sel, 10);
-            if (s > dp){
-                r.notes.push('Phase ' + s + ' cannot be ahead of the date-based phase for Week ' + w + ' \u2013 showing Phase ' + dp + '.');
-            } else if (s < dp){
-                r.phase = s;
-                r.held = true;
-                r.notes.push('Held in Phase ' + s + ' by therapist (date-based: Phase ' + dp + ') \u2013 criteria to progress not yet met.');
-            }
-            return r;
         }
 
         function populateWeekSelector(currentWeek){
@@ -5787,8 +5703,7 @@
             if (!opDate) return;
             var o = getOpts();
             if (!o.proto) return;
-            var r = resolvePhase(w, o.proto, o.phaseSel);
-            var ph = PHASES[r.phase];
+            var c = CONTENT[contentForWeek(w, o.proto)];
             var weekStartDay = w * 7;
             var weekStart = addDays(opDate, weekStartDay);
 
@@ -5802,27 +5717,21 @@
             $('rsa-daysPastBadge').textContent = (tm < 3)
                 ? 'Day ' + daysPast + ' \u00B7 Week ' + Math.floor(daysPast / 7) + ' Post-Op (today)'
                 : 'Day ' + daysPast + ' \u00B7 Month ' + tm + ' Post-Op (today)';
-            $('rsa-phasePill').textContent = 'Phase ' + r.phase + ': ' + PHASE_TITLE[r.phase] + ' (' + phaseRange(r.phase, o.proto) + ')' + (r.held ? ' \u2013 HELD' : '');
-            var psw = PHASE_START[o.proto][r.phase];
-            $('rsa-phaseStartDate').textContent = fmtDate(addDays(opDate, psw * 7)) + ' (Week ' + psw + ')';
 
             /* Lists */
-            var goals = visible(ph.goals, o.proto, w);
-            var prec = visible(ph.precautions, o.proto, w);
-            var iv = visible(ph.interventions, o.proto, w);
-            var crit = visible(ph.criteria, o.proto, w);
-            var term = visible(ph.termination, o.proto, w);
+            var goals = visible(c.goals, o.proto, w);
+            var prec = visible(c.precautions, o.proto, w);
+            var iv = visible(c.interventions, o.proto, w);
+            var crit = visible(c.criteria, o.proto, w);
+            var term = visible(c.termination, o.proto, w);
             renderList('rsa-goalList', goals, 'rsa-goalBox');
             renderList('rsa-precautionList', prec, 'rsa-precautionBox');
             renderList('rsa-interventionList', iv);
             renderList('rsa-criteriaList', crit, 'rsa-criteriaBox');
             renderList('rsa-termList', term, 'rsa-termBox');
 
-            /* Notes */
-            var notes = r.notes.slice();
-            if (!r.held && psw > 0 && psw === w){
-                notes.push('Phase change this week: Phase ' + r.phase + ' starts on ' + fmtDate(addDays(opDate, psw * 7)) + ' (Week ' + psw + ').');
-            }
+            /* Notes (non-phase notes only) */
+            var notes = [];
             iv.forEach(function(it){
                 if (it.from !== undefined && it.from === w) notes.push('New from this week: ' + it.t + '.');
             });
@@ -5836,8 +5745,7 @@
             $('rsa-notes').style.display = notes.length ? 'block' : 'none';
 
             /* Record text */
-            var t = 'Reverse Shoulder Arthroplasty \u2013 ' + PROTO_NAME[o.proto] + '\n';
-            t += 'Phase ' + r.phase + ' \u2013 ' + PHASE_TITLE[r.phase] + '\n\n';
+            var t = 'Reverse Shoulder Arthroplasty \u2013 ' + PROTO_NAME[o.proto] + '\n\n';
             t += 'INTERVENTIONS:\n' + listText(iv) + '\n\n';
             t += 'Precautions given and contraindications checked for EPT';
             $('rsa-generatedText').value = t;
@@ -5881,7 +5789,6 @@
         $('rsa-btnGenerate').addEventListener('click', generate);
         $('rsa-btnCopy').addEventListener('click', function(){ copyText($('rsa-generatedText').value); });
         $('rsa-weekSelector').addEventListener('change', rerender);
-        $('rsa-phaseSel').addEventListener('change', rerender);
         $('rsa-protocol').addEventListener('change', function(){
             var e = $('rsa-dateError');
             if ($('rsa-protocol').value && /protocol/i.test(e.textContent)) e.style.display = 'none';
